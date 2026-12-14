@@ -28,6 +28,9 @@ jobs:
       - name: Build site
         run: make build
 
+      - name: Test agent-readiness outputs
+        run: python3 -m unittest discover -s tests -v
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

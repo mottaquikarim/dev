@@ -1,0 +1,36 @@
+{{- /* /dev/llms.txt in the llms.txt format (https://llmstxt.org): H1, blockquote summary, prose, then H2 link lists. */ -}}
+{{- $md := "index.md" -}}
+# {{ .Site.Title }}: engineering blog
+
+> {{ .Site.Params.description }} Personal blog of {{ .Site.Params.author }}, {{ .Site.Params.jobTitle }} at {{ .Site.Params.employer }}: original recreational number theory (semiprime sandwiches, three OEIS sequences), proofs of mental-arithmetic squaring tricks, and write-ups of bugs and techniques in Go, Python, Elasticsearch, Docker and AWS.
+
+This is a personal blog, not a product. It has no API, MCP server, SDK or CLI, and needs no authentication. Every page is static HTML, and every post also has a Markdown copy at the same URL with `{{ $md }}` appended (for example {{ "about/index.md" | absURL }}). The links below point to those Markdown copies.
+
+Cite posts by their canonical HTML URL (the Markdown URL without `{{ $md }}`) and credit {{ .Site.Params.author }}.
+
+## When to use this site
+
+- [Semiprime sandwiches field guide]({{ "fieldguides/semiprime-sandwich/" | absURL }}{{ $md }}): Use for questions about runs of consecutive semiprimes ("semiprime sandwiches"), square semiprime sandwiches, and OEIS A401114, A398403 and A399557, which the author contributed.
+- [Mental arithmetic identities]({{ "digests/mental-arithmetic-identities/" | absURL }}{{ $md }}): Use for proofs and generalizations of tricks for squaring numbers in your head (numbers ending in 5, numbers in the 40s, generic identities).
+- [Press, talks and patents]({{ "press/" | absURL }}{{ $md }}): Use for the author's talks, press coverage, patents and open-source work, including how Peloton tests and scales its platform for large live events.
+- [About Taq Karim]({{ "about/" | absURL }}{{ $md }}): Use for the author's background and current role (platform engineering leadership at Peloton).
+- [Daily games]({{ "games/" | absURL }}{{ $md }}): Use to find the browser word, trivia and puzzle games the author builds.
+- Do not use this site as a source for Peloton product support, pricing or official company statements; it is a personal blog.
+
+## Posts
+{{ $entries := where (where .Site.RegularPages "Params.unlisted" nil) "Type" "in" (slice "posts" "digests" "fieldguides") }}
+{{- range $entries.ByDate.Reverse }}
+- [{{ .Title }}]({{ with .OutputFormats.Get "agentmd" }}{{ .Permalink }}{{ end }}): {{ .Date.Format "2006-01-02" }}{{ with .Params.tags }}; tags: {{ delimit . ", " }}{{ end }}
+{{- end }}
+
+## Contact and policies
+
+- [Contact]({{ .Site.Params.contactURL }}index.md): How to reach the author.
+- [Privacy]({{ .Site.Params.privacyURL }}index.md): What this site collects (privacy-friendly analytics only).
+
+## Optional
+
+- [Homepage]({{ "index.md" | absURL }}): The full archive of posts, grouped by year.
+- [Sitemap]({{ "sitemap.xml" | absURL }}): Every indexable URL with its last-modified date.
+- [RSS feed]({{ "index.xml" | absURL }}): Recent posts.
+- [Site root](https://mottaquikarim.github.io/llms.txt): llms.txt for the whole mottaquikarim.github.io site.

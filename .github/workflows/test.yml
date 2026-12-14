@@ -1,0 +1,37 @@
+name: Test site build
+
+# Builds the site with the same toolchain as the deploy workflow and runs the
+# checks in tests/, without deploying. Deploys happen only from master (pages.yaml).
+on:
+  pull_request:
+  push:
+    branches-ignore:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: true
+          fetch-depth: 0
+
+      - name: Build site
+        run: make build
+
+      - name: Test agent-readiness outputs
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Upload build for inspection
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: public
+          path: ./blog/public
+          retention-days: 3

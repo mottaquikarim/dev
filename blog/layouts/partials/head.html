@@ -5,6 +5,10 @@
     {{ with .OutputFormats.Get "rss" -}}
         {{ printf `<link rel="%s" type="%s" href="%s" title="%s">` .Rel .MediaType.Type .Permalink $.Site.Title | safeHTML }}
     {{ end -}}
+    {{- /* Markdown copy of this page for agents (see outputFormats.agentmd in config.toml). */ -}}
+    {{ with .OutputFormats.Get "agentmd" -}}
+        {{ printf `<link rel="alternate" type="text/markdown" href="%s" title="%s (Markdown)">` .Permalink $.Title | safeHTML }}
+    {{ end -}}
 
     {{ $resources := slice -}}
 

@@ -14,6 +14,17 @@ enableRobotsTXT = true
   twitter = "taqkarim"
   dark = "pff"
   highlight = true
+  # Identity used in the homepage JSON-LD (Person) and keywords meta tag.
+  jobTitle = "Senior Director of Engineering"
+  employer = "Peloton"
+  employerURL = "https://www.onepeloton.com"
+  locality = "New York"
+  region = "NY"
+  country = "US"
+  # Site-wide trust pages live on the user site root (mottaquikarim.github.io repo).
+  contactURL = "https://mottaquikarim.github.io/contact/"
+  privacyURL = "https://mottaquikarim.github.io/privacy/"
+  knowsAbout = ["Platform engineering", "Engineering leadership", "Software engineering", "Recreational number theory", "Semiprime sandwiches", "Mental arithmetic", "Go", "Python"]
 
 [menu]
   [[menu.main]]
@@ -71,6 +82,29 @@ enableRobotsTXT = true
     title = "games"
     url = "/games/"
     weight = 50
+
+# Agent-friendly outputs:
+#   index.md next to every page and the homepage (a Markdown copy of the page), and
+#   /llms.txt (https://llmstxt.org) generated from the homepage.
+[mediaTypes]
+  [mediaTypes."text/markdown"]
+    suffixes = ["md"]
+
+[outputFormats]
+  [outputFormats.agentmd]
+    mediaType = "text/markdown"
+    baseName = "index"
+    isPlainText = true
+    rel = "alternate"
+  [outputFormats.llms]
+    mediaType = "text/plain"
+    baseName = "llms"
+    isPlainText = true
+    notAlternative = true
+
+[outputs]
+  home = ["HTML", "RSS", "agentmd", "llms"]
+  page = ["HTML", "agentmd"]
 
 [permalinks]
   posts = "/posts/:title/"

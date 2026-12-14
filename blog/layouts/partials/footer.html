@@ -1,0 +1,11 @@
+<footer id="footer">
+    {{ .Site.Params.copyright }}
+    <br>
+    <small>
+        <a href="{{ "about/" | absURL }}">about</a> &middot;
+        <a href="{{ .Site.Params.contactURL }}">contact</a> &middot;
+        <a href="{{ .Site.Params.privacyURL }}">privacy</a> &middot;
+        <a href="{{ "llms.txt" | absURL }}">llms.txt</a> &middot;
+        <a href="{{ "sitemap.xml" | absURL }}">sitemap</a>
+    </small>
+</footer>
