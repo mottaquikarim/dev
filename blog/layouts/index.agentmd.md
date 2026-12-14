@@ -24,6 +24,6 @@ Each link points to the Markdown copy of the post.
 
 ### {{ .Key }}
 {{ range .Pages }}
-- [{{ .Title }}]({{ with .OutputFormats.Get "agentmd" }}{{ .Permalink }}{{ end }}) ({{ .Date.Format "2006-01-02" }})
+- [{{ .Title }}]({{ .Permalink }}index.md) ({{ .Date.Format "2006-01-02" }})
 {{- end }}
 {{- end }}

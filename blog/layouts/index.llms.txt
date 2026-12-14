@@ -20,7 +20,7 @@ Cite posts by their canonical HTML URL (the Markdown URL without `{{ $md }}`) an
 ## Posts
 {{ $entries := where (where .Site.RegularPages "Params.unlisted" nil) "Type" "in" (slice "posts" "digests" "fieldguides") }}
 {{- range $entries.ByDate.Reverse }}
-- [{{ .Title }}]({{ with .OutputFormats.Get "agentmd" }}{{ .Permalink }}{{ end }}): {{ .Date.Format "2006-01-02" }}{{ with .Params.tags }}; tags: {{ delimit . ", " }}{{ end }}
+- [{{ .Title }}]({{ .Permalink }}index.md): {{ .Date.Format "2006-01-02" }}{{ with .Params.tags }}; tags: {{ delimit . ", " }}{{ end }}
 {{- end }}
 
 ## Contact and policies

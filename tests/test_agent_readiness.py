@@ -115,6 +115,7 @@ class MarkdownCopiesTest(unittest.TestCase):
             self.assertEqual(href, loc + "index.md", "no text/markdown alternate on " + loc)
             body = read(os.path.relpath(local_path(href), PUBLIC))
             self.assertTrue(body.startswith("# "), "Markdown copy must start with an H1: " + href)
+            self.assertNotIn("{{", body, "unrendered template in " + href)
             self.assertIn(loc, body, "Markdown copy must cite its canonical URL: " + href)
             self.assertGreater(len(body), 200, href)
 
@@ -152,6 +153,7 @@ class LlmsTxtTest(unittest.TestCase):
         for url in links:
             self.assertTrue(url.startswith("https://"), url)
             if url.startswith(BASE):
+                self.assertFalse(url.endswith("/"), "llms.txt should link the Markdown copy, not the HTML page: " + url)
                 self.assertTrue(os.path.exists(local_path(url)), "llms.txt links to a missing file: " + url)
 
     def test_has_optional_section_last(self):

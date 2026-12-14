@@ -6,8 +6,9 @@
         {{ printf `<link rel="%s" type="%s" href="%s" title="%s">` .Rel .MediaType.Type .Permalink $.Site.Title | safeHTML }}
     {{ end -}}
     {{- /* Markdown copy of this page for agents (see outputFormats.agentmd in config.toml). */ -}}
-    {{ with .OutputFormats.Get "agentmd" -}}
-        {{ printf `<link rel="alternate" type="text/markdown" href="%s" title="%s (Markdown)">` .Permalink $.Title | safeHTML }}
+    {{- /* Built from the page URL: Hugo 0.55 reports the directory URL for an "index" baseName format. */ -}}
+    {{ if .OutputFormats.Get "agentmd" -}}
+        {{ printf `<link rel="alternate" type="text/markdown" href="%sindex.md" title="%s (Markdown)">` .Permalink .Title | safeHTML }}
     {{ end -}}
 
     {{ $resources := slice -}}
