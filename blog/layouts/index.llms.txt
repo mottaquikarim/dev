@@ -10,7 +10,7 @@ Cite posts by their canonical HTML URL (the Markdown URL without `{{ $md }}`) an
 
 ## When to use this site
 
-- [Semiprime sandwiches field guide]({{ "fieldguides/semiprime-sandwich/" | absURL }}{{ $md }}): Use for questions about runs of consecutive semiprimes ("semiprime sandwiches"), square semiprime sandwiches, and OEIS A401114, A398403 and A399557, which the author contributed.
+- [Semiprime sandwiches field guide](https://mottaquikarim.github.io/semiprimesandwich/): Use for questions about runs of consecutive semiprimes ("semiprime sandwiches"), square semiprime sandwiches, and OEIS A401114, A398403 and A399557, which the author contributed.
 - [Mental arithmetic identities]({{ "digests/mental-arithmetic-identities/" | absURL }}{{ $md }}): Use for proofs and generalizations of tricks for squaring numbers in your head (numbers ending in 5, numbers in the 40s, generic identities).
 - [Press, talks and patents]({{ "press/" | absURL }}{{ $md }}): Use for the author's talks, press coverage, patents and open-source work, including how Peloton tests and scales its platform for large live events.
 - [About Taq Karim]({{ "about/" | absURL }}{{ $md }}): Use for the author's background and current role (platform engineering leadership at Peloton).

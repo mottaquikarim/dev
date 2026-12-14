@@ -115,7 +115,8 @@ class SitemapTest(unittest.TestCase):
 
 class MarkdownCopiesTest(unittest.TestCase):
     def test_home_and_every_post_advertise_an_existing_markdown_copy(self):
-        pages = [loc for loc, _ in sitemap_urls() if re.search(r"/dev/(posts|digests|fieldguides)/[^/]+/$", loc)]
+        # Field guides are redirects to standalone sites, so they have no Markdown copy of their own.
+        pages = [loc for loc, _ in sitemap_urls() if re.search(r"/dev/(posts|digests)/[^/]+/$", loc)]
         pages += [BASE, BASE + "about/", BASE + "press/", BASE + "games/"]
         self.assertGreater(len(pages), 30)
         for loc in pages:
@@ -138,7 +139,7 @@ class MarkdownCopiesTest(unittest.TestCase):
         twin = read("posts/twin-semiprime-square-sandwiches/index.md")
         self.assertNotIn("{{<", twin)
         self.assertIn("(" + BASE + "posts/the-semiprime-sandwich/)", twin)
-        code = read(os.path.relpath(local_path(post_url("Extending Python")) + "index.md", PUBLIC))
+        code = read(os.path.relpath(local_path(post_url("Extending Python") + "index.md"), PUBLIC))
         self.assertNotIn("{{<", code)
         self.assertIn("```c\n", code)
 
