@@ -22,4 +22,15 @@
 
 ---
 
-{{ .RawContent }}
+{{- /*
+    The source Markdown with Hugo shortcodes resolved so the copy stands alone:
+    ref/relref become absolute URLs, highlight blocks become fenced code, the toc marker is dropped.
+*/ -}}
+{{- $body := .RawContent -}}
+{{- range (findRE `\{\{<\s*(rel)?ref\s+"[^"]+"\s*>\}\}` $body) -}}
+    {{- $body = replace $body . (ref $ (replaceRE `^.*"([^"]+)".*$` "$1" .)) -}}
+{{- end -}}
+{{- $body = replaceRE `\{\{<\s*highlight\s+(\w+)[^>]*>\}\}` "```$1" $body -}}
+{{- $body = replaceRE `\{\{<\s*/\s*highlight\s*>\}\}` "```" $body -}}
+{{- $body = replaceRE `\{\{<\s*toc\s*>\}\}\s*` "" $body }}
+{{ $body }}

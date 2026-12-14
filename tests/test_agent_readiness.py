@@ -87,6 +87,15 @@ def sitemap_urls():
     ]
 
 
+def post_url(title_prefix):
+    """URL of the post whose <title> starts with title_prefix (permalinks come from titles)."""
+    for loc, _ in sitemap_urls():
+        if re.search(r"/dev/posts/[^/]+/$", loc):
+            if "<title>" + title_prefix in read(os.path.relpath(local_path(loc), PUBLIC)):
+                return loc
+    raise AssertionError("no post titled " + title_prefix)
+
+
 def md_alternate(head):
     for link in head.links:
         if link.get("rel") == "alternate" and link.get("type") == "text/markdown":
@@ -124,6 +133,14 @@ class MarkdownCopiesTest(unittest.TestCase):
         self.assertIn("# The Semiprime Sandwich", body)
         self.assertIn("Lol, wut?", body)
         self.assertNotIn("<html", body)
+
+    def test_shortcodes_are_resolved_in_markdown(self):
+        twin = read("posts/twin-semiprime-square-sandwiches/index.md")
+        self.assertNotIn("{{<", twin)
+        self.assertIn("(" + BASE + "posts/the-semiprime-sandwich/)", twin)
+        code = read(os.path.relpath(local_path(post_url("Extending Python")) + "index.md", PUBLIC))
+        self.assertNotIn("{{<", code)
+        self.assertIn("```c\n", code)
 
 
 class LlmsTxtTest(unittest.TestCase):
