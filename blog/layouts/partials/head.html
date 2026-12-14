@@ -8,7 +8,7 @@
     {{- /* Markdown copy of this page for agents (see outputFormats.agentmd in config.toml). */ -}}
     {{- /* Built from the page URL: Hugo 0.55 reports the directory URL for an "index" baseName format. */ -}}
     {{ if .OutputFormats.Get "agentmd" -}}
-        {{ printf `<link rel="alternate" type="text/markdown" href="%sindex.md" title="%s (Markdown)">` .Permalink .Title | safeHTML }}
+        {{ printf `<link rel="alternate" type="text/markdown" href="%sindex.md" title="%s (Markdown)">` .Permalink (.Title | default .Site.Title) | safeHTML }}
     {{ end -}}
 
     {{ $resources := slice -}}

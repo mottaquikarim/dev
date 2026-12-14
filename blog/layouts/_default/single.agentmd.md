@@ -1,5 +1,5 @@
 {{- /* Markdown copy of a page, served at <page>/index.md and advertised via <link rel="alternate" type="text/markdown">. */ -}}
-{{- $description := .Description | default (.Summary | plainify | htmlUnescape) | replaceRE `\s+` " " | truncate 300 -}}
+{{- $description := .Description | default (.Summary | plainify | htmlUnescape) | replaceRE `\s+` " " | replaceRE `^\s*Table of Contents\s*` "" | truncate 300 -}}
 # {{ .Title }}
 {{ with $description }}
 > {{ . }}
@@ -9,7 +9,7 @@
 {{- if not .Date.IsZero }}
 - Published: {{ .Date.Format "2006-01-02" }}
 {{- end }}
-{{- if not .Lastmod.IsZero }}
+{{- if and (not .Lastmod.IsZero) (ne (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02")) }}
 - Updated: {{ .Lastmod.Format "2006-01-02" }}
 {{- end }}
 {{- with .Params.tags }}

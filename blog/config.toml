@@ -15,6 +15,7 @@ enableRobotsTXT = true
   dark = "pff"
   highlight = true
   # Identity used in the homepage JSON-LD (Person) and keywords meta tag.
+  bio = "Taq Karim is Senior Director of Engineering at Peloton, leading the Platform organization, and writes about code, systems at scale, esoteric bugs and recreational math."
   jobTitle = "Senior Director of Engineering"
   employer = "Peloton"
   employerURL = "https://www.onepeloton.com"

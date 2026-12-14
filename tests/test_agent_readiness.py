@@ -123,6 +123,8 @@ class MarkdownCopiesTest(unittest.TestCase):
             rel = os.path.relpath(local_path(loc), PUBLIC)
             href = md_alternate(parse(rel))
             self.assertEqual(href, loc + "index.md", "no text/markdown alternate on " + loc)
+            title = next(l.get("title") for l in parse(rel).links if l.get("type") == "text/markdown")
+            self.assertRegex(title, r"^\S.* \(Markdown\)$", loc)
             body = read(os.path.relpath(local_path(href), PUBLIC))
             self.assertTrue(body.startswith("# "), "Markdown copy must start with an H1: " + href)
             self.assertNotIn("{{", body, "unrendered template in " + href)
@@ -133,6 +135,7 @@ class MarkdownCopiesTest(unittest.TestCase):
         body = read("posts/the-semiprime-sandwich/index.md")
         self.assertIn("# The Semiprime Sandwich", body)
         self.assertIn("Lol, wut?", body)
+        self.assertNotIn("> Table of Contents", body)
         self.assertNotIn("<html", body)
 
     def test_shortcodes_are_resolved_in_markdown(self):
@@ -202,6 +205,7 @@ class HomepageTest(unittest.TestCase):
         self.assertEqual(person["address"]["@type"], "PostalAddress")
         self.assertEqual(person["contactPoint"]["@type"], "ContactPoint")
         self.assertIn("https://github.com/mottaquikarim", person["sameAs"])
+        self.assertIn("Peloton", person["description"])
 
     def test_footer_links_trust_pages(self):
         for href in (
