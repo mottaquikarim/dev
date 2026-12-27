@@ -27,6 +27,8 @@ I started my career as an engineer, and I became an engineering executive withou
 
 [How Peloton Engineers the World's Largest Live Fitness Events on AWS](https://aws.amazon.com/blogs/industries/how-peloton-engineers-the-worlds-largest-live-fitness-events-on-aws/). Our team documented how the platform supported the 2024 and 2025 Turkey Burns without major incidents: 34,600 concurrent riders in a single 2025 class, 452,000 peak service-mesh requests per second, and roughly 40% lower execution cost. I helped conceive and implement core elements of the approach, which the article documents in detail: testing directly in production at up to 2.5 times expected peak traffic, designing for failure, and making cost an engineering metric.
 
+I devised the Tier-0 architecture that isolates and protects critical member-facing services, and conceived and architected AutoLift, the rapid scaling system described in the case study. I also architected the grassroots fault-injection, production load-testing and circuit-breaking tooling, including GateKeeper, which the article describes protecting critical traffic during Turkey Burn 2024.
+
 > This surfaces bottlenecks that would never appear in a simulated environment.
 
 From the AWS case study, which I coauthored with Alex and our team.
@@ -145,7 +147,7 @@ More coverage: [Nerdschalk, Wordle Unlimited](https://nerdschalk.com/wordle-unli
 
 **DECODE · Scientific software attribution.** The [project’s actual `RecursiveNamespace` source code](https://github.com/TuragaLab/DECODE/blob/4c0f38c33681d1c3005bc18bd99a11f46d30f1c1/decode/utils/types.py#L7-L11) explicitly credits my article about extending Python's SimpleNamespace as its inspiration. [DECODE's official repository](https://github.com/TuragaLab/DECODE) identifies the tool as the implementation of *Deep learning enables fast and dense single-molecule localization with high accuracy*, published in Nature Methods in 2021 ([full paper on NIH PubMed Central](https://pmc.ncbi.nlm.nih.gov/articles/PMC7611669/)). The citation is in the software's source documentation, not the paper itself.
 
-**USPTO · 2025.** Co-inventor on [US20250185088A1](https://patents.google.com/patent/US20250185088A1/en), a published patent application concerning fallback connectivity and peripheral integration for connected fitness equipment. I conceived and implemented the gRPC mechanism for aligning a peripheral device with a fitness device. The service we wrote for this mechanism now supports [Peloton High Fives](https://www.pelobuddy.com/out-of-class-high-fives/).
+**Patent application · 2023–2025.** Co-inventor on [WO2023164261A1](https://patents.google.com/patent/WO2023164261A1/en) (international application, published August 2023) and [US20250185088A1](https://patents.google.com/patent/US20250185088A1/en) (US application, published June 2025), two publications in the same patent family concerning fallback connectivity and peripheral integration for connected fitness equipment. I conceived and implemented the gRPC mechanism for aligning a peripheral device with a fitness device. The service we wrote for this mechanism now supports [Peloton High Fives](https://www.pelobuddy.com/out-of-class-high-fives/).
 
 **OEIS · 2026.** Three accepted sequences in the [Online Encyclopedia of Integer Sequences](https://oeis.org/), from my ongoing number theory research into semiprime sandwiches: [A401114](https://oeis.org/A401114) (twin square-sandwich primes), [A398403](https://oeis.org/A398403) (chains of square sandwiches, including exactly four known starting primes below 10^10 for three sandwiches), and [A399557](https://oeis.org/A399557) (gap-sandwich starting primes). See [the twin sandwich write-up](https://mottaquikarim.github.io/dev/posts/twin-semiprime-square-sandwiches/) and [the original Semiprime Sandwich](https://mottaquikarim.github.io/dev/posts/the-semiprime-sandwich/), which started with a conversation with my friend [Chai Medicherla](https://www.linkedin.com/in/cmedicherla/). Related mathematical questions concern the [Twin Prime Conjecture](https://en.wikipedia.org/wiki/Twin_prime), [Schinzel’s Hypothesis H](https://en.wikipedia.org/wiki/Schinzel%27s_hypothesis_H), and the [generalization to larger gaps](https://mottaquikarim.github.io/dev/posts/twin-semiprime-square-sandwiches/#is-there-any-gap-number-g-greater-than-2-that-satisfies-our-condition).
 
@@ -166,6 +168,10 @@ More coverage: [Nerdschalk, Wordle Unlimited](https://nerdschalk.com/wordle-unli
 - **DevOpsDays Hartford · October 2019:** [Building PlaceExchange: Scaling Our Platform to Handle Over 10,000 Digital Street-Side Screens](https://devopsdays.org/events/2019-hartford/program/mottaqui-karim) · [speaker profile](https://devopsdays.org/events/2019-hartford/speakers/mottaqui-karim/) · [recording](https://www.youtube.com/watch?v=v0jaf0C657w).
 
 - **DevOpsDays Des Moines · May 2020:** [speaker profile](https://devopsdays.org/events/2020-des-moines/speakers/mottaqui-karim/).
+
+- **PyTennessee · 2020:** [Managing Serverless Architecture at Scale](https://mottaquikarim.github.io/WEBSITE2/pytn/) · [Take it to the LIMIT! Lessons Learned After 2 Years of Serverless in Production](https://speakerdeck.com/mottaquikarim/take-it-to-the-limit-lessons-learned-after-2-years-of-serverless-in-production).
+
+- **General Assembly Instructor Summit · 2019:** [Hype Driven Learning, presentation slides](https://docs.google.com/presentation/d/1Mtv1yR3zBIFK_NVz4x0UG4agvc8Nawo2NmvqkMiAHrQ/edit).
 
 - [Speaker Deck archive](https://speakerdeck.com/mottaquikarim).
 
