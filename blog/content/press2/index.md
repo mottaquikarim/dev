@@ -9,7 +9,7 @@ build:
   render: always
 ---
 
-I started my career as an engineer and now serve as Senior Director of Engineering at Peloton, a senior engineering leadership role. I've never quite given up the former job. Much of my work has been building the platforms behind products used at scale, but some of the work I'm proudest of started with building the products themselves. This is a record of that work: independent interviews and reporting, bylined case studies, public recognition, invited talks, research and the occasional unexpectedly well-received side project.
+I started my career as an engineer. Today I'm a senior engineering leader at Peloton (Senior Director of Engineering), but I've never quite given up the former job. Much of my work has been building the platforms behind products used at scale, but some of the work I'm proudest of started with building the products themselves. This is a record of that work: independent interviews and reporting, bylined case studies, public recognition, invited talks, research and the occasional unexpectedly well-received side project.
 
 **Selected sources:** [AWS](https://aws.amazon.com/blogs/industries/how-peloton-engineers-the-worlds-largest-live-fitness-events-on-aws/) · [TechTarget](https://www.techtarget.com/it-infrastructure/feature/Pelotons-engineering-team-makes-the-case-for-test-in-production) · [Techstrong TV](https://techstrong.tv/videos/interviews/ai-enablement-platform-peloton-taq-karim) · [Datadog DASH](https://dash.datadoghq.com/2019/talks/) · [BuzzFeed](https://www.buzzfeed.com/tori_honore/actually-fun-wordle-clones) · [OEIS](https://oeis.org/A398403)
 
