@@ -11,42 +11,18 @@ Public references, newest month first, with related items grouped together. Wher
 
 Jump to the full entry; ★ marks these references in the timeline.
 
-1. **[TechTarget: testing in production (interview)](#reference-techtarget-testing)** · Jul 14, 2026  
-   Kathleen Casey interviewed Alex Niderberg and me about replacing a dedicated performance environment with load testing in production. The independent trade-press feature reported estimated infrastructure savings of 30–40% and no major incidents during subsequent peak events.
-
-2. **[AWS: engineering live fitness events (coauthored)](#reference-aws-live-events)** · Jul 20, 2026  
-   A case study I coauthored on the architecture behind two consecutive Turkey Burns without major incidents. It reports 34,600 concurrent riders in one 2025 class, a peak of 452,000 service-mesh requests per second and roughly 40% lower event execution cost; my contributions included Tier-0 isolation and AutoLift.
-
-3. **[Techstrong TV: AI enablement (interview)](#reference-techstrong-ai)** · Sep 8, 2026  
-   Alan Shimel interviewed me about the AI infrastructure we built at Peloton, including Quarry, Bureau and safe access to frontier models via company accounts. The discussion also covers the work of the team in making AI available to engineers and other business functions.
-
-4. **[AWS: Quarry and Bureau (coauthored)](#reference-aws-agentic)** · Jul 29, 2026  
-   Tom Mysliwiec and I co-created Quarry and Bureau, the internal platforms described in this case study I coauthored. The article reports over 600 Quarry users and more than 400 Bureau-assisted merged pull requests in its early rollout, distinct from my personal coding contributions.
-
-5. **[US patent application (named co-inventor)](#reference-connected-fitness-patent)** · Jun 5, 2025  
-   I am one of the named co-inventors on a published US application for connectivity between exercise equipment and peripherals. I conceived and implemented the gRPC device-alignment mechanism; this is an application publication, not a patent grant.
-
-6. **[Fortune: ReRuns (product coverage)](#reference-fortune-reruns)** · Dec 2, 2026  
-   Fortune’s CIO Intelligence interview with Peloton CTO Francis Shanahan discusses ReRuns, which recreates outdoor route elevation on the Tread, as part of the company’s AI strategy. Francis, Varun and I co-conceived it; the interview is with Francis.
-
-7. **[Pelo Buddy: LaneDeer (product coverage)](#reference-lanedeer-launch)** · Dec 18, 2026  
-   The community press covered the launch of this seven-route holiday game, based on Lanebreak. I came up with the gameplay and wrote its specification; Varun handled most of the implementation, and we worked together on repeat-play and share-card mechanics.
-
-8. **[BuzzFeed: Wordle With Friends](#reference-buzzfeed-wordle)** · Feb 9, 2022  
-   BuzzFeed play-tested seven Wordle alternatives and listed my Wordle With Friends first. It enabled people to create a custom word puzzle and send it to friends, and the article linked my GitHub site.
-
-9. **[Journal of Wordplay (named credit)](#reference-journal-wordplay)** · May 2024  
-   In issue 5, editor T Campbell cites my 2022 Wordle reverse-engineering instructions by name in describing his own experiment with a Wordle variant. The citation is on page 14.
-
-10. **[DECODE research software (code citation)](#reference-decode-credit)** · Sep 28, 2020 (source-code commit)  
-   The original RecursiveNamespace source commit credits my DEV tutorial as inspiration for its Python utility. DECODE is an open-source system described in a 2021 Nature Methods paper; the attribution is in the software source, not the paper.
-
-11. **[OEIS: accepted sequence A401114 (authored)](#reference-oeis-twin)** · Oct 15, 2026  
-   The approved OEIS entry names me as its author and records primes whose twin also starts a square semiprime sandwich. It includes a proof of the modular constraint r ≡ 29 (mod 30); infinitude remains an open question.
-
-12. **[Datormagazin: tabNotes (independent coverage)](#reference-datormagazin-tabnotes)** · Jan 3, 2019  
-   The Swedish computing magazine featured tabNotes in its web-resources column, linking directly to the persistent browser scratchpad I built. The online article was a preview of its first print issue of 2019.
-
+1. **[TechTarget: testing in production (interview)](#reference-techtarget-testing)** · Jul 14, 2026
+2. **[AWS: engineering live fitness events (coauthored)](#reference-aws-live-events)** · Jul 20, 2026
+3. **[Techstrong TV: AI enablement (interview)](#reference-techstrong-ai)** · Sep 8, 2026
+4. **[AWS: Quarry and Bureau (coauthored)](#reference-aws-agentic)** · Jul 29, 2026
+5. **[US patent application (named co-inventor)](#reference-connected-fitness-patent)** · Jun 5, 2025
+6. **[Fortune: ReRuns (product coverage)](#reference-fortune-reruns)** · Dec 2, 2026
+7. **[Pelo Buddy: LaneDeer (product coverage)](#reference-lanedeer-launch)** · Dec 18, 2026
+8. **[BuzzFeed: Wordle With Friends](#reference-buzzfeed-wordle)** · Feb 9, 2022
+9. **[Journal of Wordplay (named credit)](#reference-journal-wordplay)** · May 2024
+10. **[DECODE research software (code citation)](#reference-decode-credit)** · Sep 28, 2020 (source-code commit)
+11. **[OEIS: accepted sequence A401114 (authored)](#reference-oeis-twin)** · Oct 15, 2026
+12. **[Datormagazin: tabNotes (independent coverage)](#reference-datormagazin-tabnotes)** · Jan 3, 2019
 
 ## 2026
 
