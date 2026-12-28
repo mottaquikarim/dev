@@ -9,7 +9,9 @@ build:
   render: always
 ---
 
-I started my career as an engineer. Today I'm a senior engineering leader at Peloton (Senior Director of Engineering), but I've never quite given up the former job. Much of my work has been building the platforms behind products used at scale, but some of the work I'm proudest of started with building the products themselves. This is a record of that work: independent interviews and reporting, bylined case studies, public recognition, invited talks, research and the occasional unexpectedly well-received side project.
+Currently, I serve as Senior Director of Engineering at Peloton, leading our Platform organization and several backend product teams (about 10 teams in total). We own the infrastructure and core backend services that power the Peloton experience: from traffic routing and orchestration to user identity management to workout creation and storage.
+
+This page collects press coverage, architecture write-ups, and published work from my career as a senior engineering leader alongside things I have built or researched outside work. Direct interviews, co-authored case studies, and conference talks where I am named come first; product-only reporting on Peloton features I helped conceive or build is kept separate, followed by independent games, technical posts, OEIS math sequences, and teaching.
 
 **Selected sources:** [AWS](https://aws.amazon.com/blogs/industries/how-peloton-engineers-the-worlds-largest-live-fitness-events-on-aws/) · [TechTarget](https://www.techtarget.com/it-infrastructure/feature/Pelotons-engineering-team-makes-the-case-for-test-in-production) · [Techstrong TV](https://techstrong.tv/videos/interviews/ai-enablement-platform-peloton-taq-karim) · [Datadog DASH](https://dash.datadoghq.com/2019/talks/) · [BuzzFeed](https://www.buzzfeed.com/tori_honore/actually-fun-wordle-clones) · [OEIS](https://oeis.org/A398403)
 
