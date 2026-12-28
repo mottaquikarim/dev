@@ -11,11 +11,29 @@ build:
 
 Public references, newest month first, with related items grouped together. Where relevant, I have noted my role separately from what the article itself attributes to me; product coverage is not personal recognition. Dates are shown at the available precision; undated references appear last.
 
+## Selected references
+
+Jump to the full entry; ★ marks these references in the timeline.
+
+- [TechTarget: testing in production (interview)](#reference-techtarget-testing)
+- [AWS: engineering live fitness events (coauthored)](#reference-aws-live-events)
+- [Techstrong TV: AI enablement (interview)](#reference-techstrong-ai)
+- [AWS: Quarry and Bureau (coauthored)](#reference-aws-agentic)
+- [US patent application (named co-inventor)](#reference-connected-fitness-patent)
+- [Fortune: ReRuns (product coverage)](#reference-fortune-reruns)
+- [Pelo Buddy: LaneDeer (product coverage)](#reference-lanedeer-launch)
+- [BuzzFeed: Wordle With Friends](#reference-buzzfeed-wordle)
+- [Journal of Wordplay (named credit)](#reference-journal-wordplay)
+- [DECODE research software (code citation)](#reference-decode-credit)
+- [OEIS: accepted sequence A401114 (authored)](#reference-oeis-twin)
+- [Datormagazin: tabNotes (independent coverage)](#reference-datormagazin-tabnotes)
+
+
 ## 2026
 
 ### December
 
-**[Pelo Buddy: LaneDeer holiday Lanebreak](https://www.pelobuddy.com/peloton-lanedeer-holiday-lanebreak/)** · Dec 18  
+<span id="reference-lanedeer-launch"></span>★ **[Pelo Buddy: LaneDeer holiday Lanebreak](https://www.pelobuddy.com/peloton-lanedeer-holiday-lanebreak/)** · Dec 18  
 Launch coverage of the holiday game. I conceived LaneDeer and wrote its gameplay specification; Varun handled most of the implementation.
 
 **[The Clip Out: Peloton LaneDeer](https://theclipout.com/peloton-lanedeer/)** · Dec 18  
@@ -30,7 +48,7 @@ Reports the annual recap, an experience I helped deliver in 2025, and aggregate 
 **[The Clip Out: Peloton hits and misses: 10 wins in 2026](https://theclipout.com/peloton-hits-and-misses-2026/)** · Dec 22  
 Year-end roundup includes six sections on initiatives I contributed to or my teams helped deliver, including IQ, Teams, ReRuns and High Fives.
 
-**[Fortune: Peloton's CTO on AI in workouts and the workplace](https://fortune.com/2026/12/02/peloton-cto-on-ai-into-workouts-connected-fitness/)** · Dec 2  
+<span id="reference-fortune-reruns"></span>★ **[Fortune: Peloton's CTO on AI in workouts and the workplace](https://fortune.com/2026/12/02/peloton-cto-on-ai-into-workouts-connected-fitness/)** · Dec 2  
 Interviews Francis Shanahan about AI strategy and ReRuns, which Francis, Varun and I co-conceived; the article interviews Francis, not me.
 
 **[WIRED: Review of Peloton Tread+ Vision](https://www.wired.com/review/review-peloton-tread-plus-vision)** · Dec 3  
@@ -85,7 +103,7 @@ An AI-agent project formalized my OEIS A398403 infinitude conjecture in Lean; me
 
 ### October
 
-**[OEIS A401114: Twin square semiprime sandwiches](https://oeis.org/A401114)** · Oct 15  
+<span id="reference-oeis-twin"></span>★ **[OEIS A401114: Twin square semiprime sandwiches](https://oeis.org/A401114)** · Oct 15  
 Approved sequence I authored, recording primes whose twin also begins a square semiprime sandwich.
 
 **[Taq Karim: Twin Semiprime Square Sandwiches](https://mottaquikarim.github.io/dev/posts/twin-semiprime-square-sandwiches/)** · Oct 25  
@@ -108,7 +126,7 @@ Directory entry submitted October 22, 2026, linking my Wordle With Friends game.
 
 ### September
 
-**[Techstrong TV: Inside Peloton's AI Enablement Platform](https://techstrong.tv/videos/interviews/ai-enablement-platform-peloton-taq-karim)** · Sep 8  
+<span id="reference-techstrong-ai"></span>★ **[Techstrong TV: Inside Peloton's AI Enablement Platform](https://techstrong.tv/videos/interviews/ai-enablement-platform-peloton-taq-karim)** · Sep 8  
 Alan Shimel interviews me about Quarry, Bureau and safe model access. Public transcript/excerpt verified.
 
 **[Techstrong TV: AI Enablement Platform (video)](https://www.youtube.com/watch?v=8rI4KUzxgIk)** · Sep 8  
@@ -223,7 +241,7 @@ Transcript includes company results and member-facing software, including Club P
 
 ### July
 
-**[TechTarget: Peloton makes the case for testing in production](https://www.techtarget.com/it-infrastructure/feature/Pelotons-engineering-team-makes-the-case-for-test-in-production)** · Jul 14  
+<span id="reference-techtarget-testing"></span>★ **[TechTarget: Peloton makes the case for testing in production](https://www.techtarget.com/it-infrastructure/feature/Pelotons-engineering-team-makes-the-case-for-test-in-production)** · Jul 14  
 Kathleen Casey interviews and quotes Alex Niderberg and me on our move to testing directly in production.
 
 **[TechTarget: Testing in production (SearchCloudComputing)](https://www.techtarget.com/searchcloudcomputing/feature/Pelotons-engineering-team-makes-the-case-for-test-in-production)** · Jul 14  
@@ -232,7 +250,7 @@ Alternate URL for Kathleen Casey's feature interviewing Alex Niderberg and me.
 **[Kathleen Casey: TechTarget feature on LinkedIn](https://www.linkedin.com/posts/kathleenannecasey_pelotons-engineering-team-makes-the-case-activity-7483167981393297408-LfrH)** · Jul (day not established)  
 The journalist's post names me and summarizes her testing-in-production feature; public excerpt verified.
 
-**[AWS Industries: How Peloton engineers large live fitness events](https://aws.amazon.com/blogs/industries/how-peloton-engineers-the-worlds-largest-live-fitness-events-on-aws/)** · Jul 20  
+<span id="reference-aws-live-events"></span>★ **[AWS Industries: How Peloton engineers large live fitness events](https://aws.amazon.com/blogs/industries/how-peloton-engineers-the-worlds-largest-live-fitness-events-on-aws/)** · Jul 20  
 AWS case study I coauthored on production load testing, reliability and Turkey Burn performance. I devised the Tier-0 architecture and conceived AutoLift.
 
 **[Francis Shanahan: Testing in production](https://www.linkedin.com/posts/francisshanahan_engineeringleadership-sitereliabilityengineering-activity-7483156603794399232-aduB)** · Jul (day not established)  
@@ -244,7 +262,7 @@ Names me and summarizes the TechTarget reporting on our production tests and inf
 **[Pelo Buddy: How Peloton's engineers keep Turkey Burn from crashing](https://www.pelobuddy.com/peloton-testing-production/)** · Jul 24  
 Names and quotes Alex Niderberg and me on reliability and load testing; public excerpt verified.
 
-**[AWS Industries: Rebuilding the SDLC for the agentic era](https://aws.amazon.com/blogs/industries/blazing-a-trail-how-peloton-rebuilt-the-sdlc-for-the-agentic-era-with-amazon-bedrock/)** · Jul 29  
+<span id="reference-aws-agentic"></span>★ **[AWS Industries: Rebuilding the SDLC for the agentic era](https://aws.amazon.com/blogs/industries/blazing-a-trail-how-peloton-rebuilt-the-sdlc-for-the-agentic-era-with-amazon-bedrock/)** · Jul 29  
 AWS case study I coauthored on Quarry and Bureau, the AI-enablement platforms Tom Mysliwiec and I co-created.
 
 **[Last Week in AWS: United Solved IP Exhaustion](https://www.lastweekinaws.com/newsletter/united-solved-ip-exhaustion-you-won-t-believe-how/)** · Jul 13  
@@ -434,7 +452,7 @@ Explains Garmin connectivity and syncing, a capability my team expanded from the
 
 ### June
 
-**[US patent application US20250185088A1](https://patents.google.com/patent/US20250185088A1/en)** · Jun 5  
+<span id="reference-connected-fitness-patent"></span>★ **[US patent application US20250185088A1](https://patents.google.com/patent/US20250185088A1/en)** · Jun 5  
 Published US application of the same patent family names me as a co-inventor; not a grant. I conceived and implemented the gRPC device-alignment mechanism.
 
 ### February
@@ -457,7 +475,7 @@ Reports expanded Teams and member discovery, a feature my engineering organizati
 
 ### May
 
-**[The Journal of Wordplay #5: Wordle Gets Mad](https://www.journalofwordplay.com/TJoW5.pdf#page=15)** · May (day not established)  
+<span id="reference-journal-wordplay"></span>★ **[The Journal of Wordplay #5: Wordle Gets Mad](https://www.journalofwordplay.com/TJoW5.pdf#page=15)** · May (day not established)  
 Editor T Campbell credits my reverse-engineering instructions in his own Wordle experiment, page 14.
 
 ### January
@@ -526,7 +544,7 @@ Company article on Apple Watch workout tracking; background predating the Garmin
 
 ### February
 
-**[BuzzFeed: Seven Wordle clones](https://www.buzzfeed.com/tori_honore/actually-fun-wordle-clones)** · Feb 9  
+<span id="reference-buzzfeed-wordle"></span>★ **[BuzzFeed: Seven Wordle clones](https://www.buzzfeed.com/tori_honore/actually-fun-wordle-clones)** · Feb 9  
 Play-tested roundup lists my Wordle With Friends first and links my GitHub site.
 
 **[Nerdschalk: Six ways to play old Wordle puzzles](https://nerdschalk.com/5-ways-to-play-old-wordle-puzzles-on-your-pc-and-phone/)** · Feb 4  
@@ -646,7 +664,7 @@ Recording reference for my scheduled Hartford talk; video listing only.
 
 ### January
 
-**[Datormagazin: Anteckna i webbläsaren](https://www.datormagazin.se/2019/resurser-pa-webben-anteckna-i-webblasaren-nu-med-lagring/)** · Jan 3  
+<span id="reference-datormagazin-tabnotes"></span>★ **[Datormagazin: Anteckna i webbläsaren](https://www.datormagazin.se/2019/resurser-pa-webben-anteckna-i-webblasaren-nu-med-lagring/)** · Jan 3  
 Swedish technology magazine highlights tabNotes and links the persistent browser scratchpad I built.
 
 ### Month not established
@@ -686,7 +704,7 @@ Ongoing curated game index that lists our Freestyle game; no publication date es
 **[Dledex: Celebrity Eyes](https://dledex.com/games/celebrity-eyes)**  
 Directory explicitly names me as maker of Celebrity Eyes, a daily celebrity guessing game.
 
-**[DECODE: RecursiveNamespace source code](https://github.com/TuragaLab/DECODE/blob/4c0f38c33681d1c3005bc18bd99a11f46d30f1c1/decode/utils/types.py#L7-L11)**  
+<span id="reference-decode-credit"></span>★ **[DECODE: RecursiveNamespace source code](https://github.com/TuragaLab/DECODE/blob/4c0f38c33681d1c3005bc18bd99a11f46d30f1c1/decode/utils/types.py#L7-L11)**  
 Pinned source docstring links my DEV tutorial as inspiration for the Python utility; this is distinct from paper authorship.
 
 **[DECODE API docs: RecursiveNamespace](https://decode.readthedocs.io/en/release-0.10/decode.utils.html#decode.utils.types.RecursiveNamespace)**  
