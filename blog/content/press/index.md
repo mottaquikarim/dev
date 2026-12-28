@@ -1,178 +1,760 @@
 ---
 title: "Press"
-description: "An index of press coverage, patents, talks, open source and side projects by Taq Karim, from Peloton platform engineering to reverse-engineering Wordle."
-date: 2026-11-03T00:00:00Z
+description: "Chronological index of press coverage, technical writing, talks, and public references."
+date: 2026-12-27T00:00:00Z
 katex: true
 ---
 
-Please find below a fairly exhaustive list of mentions of me on the internet. This list includes blog posts and interviews of me on behalf of current/former employers, links to videos/decks of talks I gave (mostly pre-COVID), some organic media coverage of various hacks / games and a select list of blog posts I've written in the past (mostly original (but hobbyist) math proofs with some fun deep dives with code). Note, it doesn't appear that there's much from before the 2020s so most of this is also *fairly* recent, at least at the time of writing.
+Public references, newest month first, with related items grouped together. Where relevant, I have noted my role separately from what the article itself attributes to me; product coverage is not personal recognition. Dates are shown at the available precision; undated references appear last.
 
-## Online Encyclopedia of Integer Sequences (OEIS) Contributions
+## Selected references
 
-The [OEIS](https://oeis.org/) is the global, peer-reviewed registry for mathematical number sequences, universally cited across research publications. Getting a sequence accepted assigns it an "A-number" identifier, entering its discovery into the permanent record of mathematics.
+Jump to the full entry; ★ marks these references in the timeline.
 
-Starting in late 2026, three sequences from my years-long casual research into consecutive semiprime numbers (which I dubbed "Semiprime Sandwiches") were accepted into the OEIS, a milestone I'm personally incredibly proud of. A high level overview of each accepted sequence is listed below. I cover (1) more in depth in [this](https://mottaquikarim.github.io/dev/posts/twin-semiprime-square-sandwiches/) blog post (the gap analysis behind (3) is in there too).
+- [TechTarget: testing in production (interview)](#reference-techtarget-testing)
+- [AWS: engineering live fitness events (coauthored)](#reference-aws-live-events)
+- [Techstrong TV: AI enablement (interview)](#reference-techstrong-ai)
+- [AWS: Quarry and Bureau (coauthored)](#reference-aws-agentic)
+- [US patent application (named co-inventor)](#reference-connected-fitness-patent)
+- [Fortune: ReRuns (product coverage)](#reference-fortune-reruns)
+- [Pelo Buddy: LaneDeer (product coverage)](#reference-lanedeer-launch)
+- [BuzzFeed: Wordle With Friends](#reference-buzzfeed-wordle)
+- [Journal of Wordplay (named credit)](#reference-journal-wordplay)
+- [DECODE research software (code citation)](#reference-decode-credit)
+- [OEIS: accepted sequence A401114 (authored)](#reference-oeis-twin)
+- [Datormagazin: tabNotes (independent coverage)](#reference-datormagazin-tabnotes)
 
-1. **OEIS [A401114](https://oeis.org/A401114) (2026-10):** Describes pairs of consecutive semiprime triplets whose starting terms are squares of twin primes \\(r\\) and \\(r+2\\) (e.g., 661949 and 661951), meaning that \\(r^2\\) and \\((r+2)^2\\) each begin a "Square" Semiprime Sandwich. I also proved that every term in this sequence has a remainder of 29 when divided by 30 (\\(x \\equiv 29 \\pmod{30}\\)). Whether this sequence is infinite remains an open question (though highly likely assuming the [Twin Prime Conjecture](https://en.wikipedia.org/wiki/Twin_prime) holds).
-2. **OEIS [A398403](https://oeis.org/A398403) (2026-11):** Explores chaining "Square" Semiprime Sandwiches. Given a starting square semiprime sandwich beginning at \\(r^2\\) (for prime \\(r\\)), its third term is \\(r^2 + 2 = 3s\\). The prime \\(s\\) can sometimes itself generate a second square sandwich (\\(s^2, s^2 + 1, s^2 + 2\\)). I proved that the middle term (\\(p = (r^2 + 1) / 2\\)) can never form a sandwich. Via exhaustive computation up to \\(10^{10}\\), I found that there are exactly four starting primes \\(r\\) where this link happens twice in a row, producing a chain of three sandwiches: 449014681, 7470588989, 8105477599, and 8888912701. For all four, the chain halts at three (the third prime \\(t = (s^2 + 2) / 3\\) does not link onward). Whether this sequence is infinite and whether the length of chaining is also infinite are open questions (it would follow from [Schinzel's Hypothesis H](https://en.wikipedia.org/wiki/Schinzel%27s_hypothesis_H)).
-3. **OEIS [A399557](https://oeis.org/A399557) (2026-11):** Generalizes beyond "twin prime" sandwiches (described in A401114). We may think of a "twin prime" as two primes with a "gap" of 2. Here, I ask: what if the gap was greater, where and when might other "gap" sandwiches exist? As it turns out, the gap cannot be odd (all primes > 2 are odd, and an odd prime plus an odd gap is an even number, which can't work). For each even gap 2n, this sequence lists the smallest prime p such that both p and p + 2n are the first element of "Square" Semiprime Sandwiches, or 0 if no such prime exists. I was also able to show that only gaps ending in 0, 2, or 8 can possibly produce gap sandwiches. The argument demonstrating this is expounded upon in [my blog post](https://mottaquikarim.github.io/dev/posts/twin-semiprime-square-sandwiches/#is-there-any-gap-number-g-greater-than-2-that-satisfies-our-condition).
 
-## High Scale Software, Architecture & Patents
+## 2026
 
-1. **Techstrong TV** (2026-09): [*Inside Peloton's AI Enablement Platform*](https://techstrong.tv/videos/interviews/ai-enablement-platform-peloton-taq-karim) (techstrong.tv) ~20 minute video interview with Alan Shimel on how my org built Peloton's AI enablement platform: a proxy layer ("Quarry", which I built alongside my colleague [Tom Mysliwiec](https://www.linkedin.com/in/tmysl/)) that routes to frontier models through company-sanctioned accounts with SSO, guardrails, data sovereignty, and cost observability. We also dive into our internal "Prompts and Coffee" sessions (spearheaded by [Jason Katz](https://www.linkedin.com/in/jason-katz/)) and our broader platform philosophy: that the goal of a platform team is really to just get out of the way and empower engineers.
-2. **AWS Industries** (2026-07): [*Blazing a Trail — How Peloton Rebuilt the SDLC for the Agentic Era with Amazon Bedrock*](https://aws.amazon.com/blogs/industries/blazing-a-trail-how-peloton-rebuilt-the-sdlc-for-the-agentic-era-with-amazon-bedrock/) (aws.amazon.com) AWS write-up of internal AI agent platforms my org maintains at Peloton, I played a very big role (along with my colleague [Tom Mysliwiec](https://www.linkedin.com/in/tmysl/)) in conception, design and implementation. The article covers early deployment results and impact we saw shortly after rollout (it went "viral" internally).
-3. **AWS Industries** (2026-07): [*How Peloton Engineers the World's Largest Live Fitness Events on AWS*](https://aws.amazon.com/blogs/industries/how-peloton-engineers-the-worlds-largest-live-fitness-events-on-aws/) (aws.amazon.com) AWS case study on Peloton's peak event concurrency: I played a major role in conceiving, rallying organizational support for, and directly implementing many of the core platform ideas featured here.
-4. **TechTarget** (2026-07): [*Peloton's engineering team makes the case for test in production*](https://www.techtarget.com/searchcloudcomputing/feature/Pelotons-engineering-team-makes-the-case-for-test-in-production) (techtarget.com). Independent trade-press feature interview on site reliability engineering: I was interviewed (along with my colleague and current direct report [Alex Niderberg](https://www.linkedin.com/in/alex-niderberg/)) on replacing dedicated performance environments with testing in production and designing resilient systems at scale.
-5. **The Clip Out** (2026-07): [*Peloton Behind the Scenes Engineering*](https://theclipout.com/peloton-behind-the-scenes-engineering/) (theclipout.com) Independent podcast/press coverage detailing our team's 30–40% infrastructure cost reduction and "information furnace" platform model. (Likely picked up from TechTarget's coverage)
-6. **Pelobuddy** (2026-07): [*How Peloton's Engineers Keep Turkey Burn From Crashing*](https://www.pelobuddy.com/peloton-testing-production/) (pelobuddy.com) Community press independently covering production testing strategies for high-scale live classes, similarly, likely picked up from TechTarget's coverage.
-7. **USPTO Patent Application 2025/0185088 (Peloton)** (2025-06) — [patents.google.com](https://patents.google.com/patent/US20250185088A1/en) I'm a co-inventor on a patent filing for cloud-based fallback connectivity and peripheral device integration across connected fitness hardware, I specifically conceived of and implemented the gRPC based connection/alignment mechanism between peripheral and device. Sidebar: the service we wrote to support this currently powers "High Fives", a very high scale and well loved Member feature for in-class (and now, out of class) interaction across Peloton's experience.
+### December
 
-## Select (Recently) Peloton Features Shipped (Press Coverage)
+<span id="reference-lanedeer-launch"></span>★ **[Pelo Buddy: LaneDeer holiday Lanebreak](https://www.pelobuddy.com/peloton-lanedeer-holiday-lanebreak/)** · Dec 18  
+Launch coverage of the holiday game. I conceived LaneDeer and wrote its gameplay specification; Varun handled most of the implementation.
 
-*Below are some more recent (~2025, mostly) member-facing features I directly built and shipped at Peloton, broken out by feature and then by outlet. Some of these features are currently being used every day by millions of Peloton's Members across the world.*
+**[The Clip Out: Peloton LaneDeer](https://theclipout.com/peloton-lanedeer/)** · Dec 18  
+Reports daily routes and reindeer customization, part of the game we built; Varun and I refined return and share-card mechanics.
 
-### Club Peloton (loyalty & recognition program)
+**[Pelo Buddy: 2026 Victory Lap](https://www.pelobuddy.com/2026-victory-lap-year-review/)** · Dec 22  
+Reports the 2026 continuation of the annual workout recap Pat Courtney and I helped deliver in 2025.
 
-I was approached by my manager and mentor (the current CTO of Peloton) to determine just how hard it would be to implement a feature of this nature. I managed to turn around a PoC in about an hour, which then morphed into this feature, a well loved and high impact way for our Members to be recognized within Peloton.
+**[The Clip Out: Peloton Victory Lap 2026](https://theclipout.com/peloton-victory-lap-2026/)** · Dec 23  
+Reports the annual recap, an experience I helped deliver in 2025, and aggregate member activity including 308 million High Fives.
 
-1. **Pelobuddy** (2025-10): [*Details on "Club Peloton" - Peloton's New Loyalty & Reward System*](https://www.pelobuddy.com/club-peloton-info/) (pelobuddy.com) Independent launch coverage breaking down the points, levels, and rewards structure at rollout.
-2. **The Clip Out** (2025-10): [*Community Features — Teams, Club Peloton, and More*](https://theclipout.com/community-features-teams-club-peloton-and-more/) (theclipout.com) A second independent outlet's launch-week explainer of Club Peloton and how it fits alongside Teams as a retention feature.
-3. **T3** (2025-10): [*Is Club Peloton worth it? Rewards, perks and what the new system really means for members*](https://www.t3.com/active/club-peloton-explained) (t3.com) Mainstream consumer-tech coverage (also syndicated to Yahoo Lifestyle) of the launch, assessing the tier structure and what it signals about Peloton's retention strategy.
-4. **Athletech News** (2025-11): [*Peloton's Strong Quarter Marred by Another Equipment Recall*](https://athletechnews.com/peloton-strong-quarter-marred-by-another-equipment-recall/) (athletechnews.com) Fitness-industry trade coverage of Peloton's earnings call reporting more than 500,000 members had joined Club Peloton within its first month, with CEO Peter Stern citing it and Teams engagement (+50%) as retention drivers.
-5. **The Clip Out** (2026-05): [*Peloton Software Features Driving Serious Member Loyalty*](https://theclipout.com/peloton-software-features-iq-teams-club-peloton/) (theclipout.com) Follow-up coverage citing CEO Peter Stern's Q2 FY2026 earnings call, where he reported 24% of active members had engaged with Club Peloton since launch, beating the company's internal 20% target.
+**[The Clip Out: Peloton hits and misses: 10 wins in 2026](https://theclipout.com/peloton-hits-and-misses-2026/)** · Dec 22  
+Year-end roundup includes six sections on initiatives I contributed to or my teams helped deliver, including IQ, Teams, ReRuns and High Fives.
 
-### Garmin / Fitbit Integration
+<span id="reference-fortune-reruns"></span>★ **[Fortune: Peloton's CTO on AI in workouts and the workplace](https://fortune.com/2026/12/02/peloton-cto-on-ai-into-workouts-connected-fitness/)** · Dec 2  
+Interviews Francis Shanahan about AI strategy and ReRuns, which Francis, Varun and I co-conceived; the article interviews Francis, not me.
 
-I partnered with my manager and mentor (the current CTO of Peloton) to build our first external wearable integration (Garmin). This R&D experiment then expanded into a core platform capability now powering multi-directional integrations across Garmin, Fitbit, Strava, and Apple Health.
+**[WIRED: Review of Peloton Tread+ Vision](https://www.wired.com/review/review-peloton-tread-plus-vision)** · Dec 3  
+Independent hands-on review of the Tread+ Vision, including ReRuns and Pace Targets, software features I contributed to.
 
-1. **Pelobuddy** (2025-09, updated 2026-03): [*Peloton x Garmin Connect Integration (First Look)*](https://www.pelobuddy.com/garmin-integration-first-look/) (pelobuddy.com) Independent first-look coverage of the initial Garmin Connect integration at its October 2025 launch alongside Peloton IQ, later updated to cover the two-way sync expansion.
-2. **The Clip Out** (2025-09): [*Garmin Peloton Integration Streamlines Tracking*](https://theclipout.com/garmin-peloton-integration/) (theclipout.com) A second independent outlet's coverage of the same initial integration, walking through setup and the one-way sync limitations at launch.
-3. **Athletech News** (2025-10): [*Peloton Signals New Era With AI Fitness Coaching, Equipment Overhaul*](https://athletechnews.com/peloton-new-era-ai-fitness-coaching-equipment-overhaul/) (athletechnews.com) Fitness-industry trade coverage of the Peloton IQ launch naming the Garmin, Fitbit, and Apple Health integrations as core to the new AI coaching system.
-4. **TechRadar** (2026-03): [*Garmin and Peloton devices now properly sync in both directions*](https://www.techradar.com/health-fitness/garmin-and-peloton-devices-now-properly-sync-in-both-directions-giving-you-a-more-accurate-idea-of-your-daily-fitness) (techradar.com) Major mainstream tech-press coverage (also syndicated via Inkl) of the two-way sync milestone, detailing which activity types and stats are covered.
-5. **Notebookcheck** (2026-03): [*Garmin Connect opens up slightly for improved workout management*](https://www.notebookcheck.net/?id=1249694) (notebookcheck.net) International tech-news coverage of the same two-way sync update, framed from the Garmin ecosystem side.
+**[Left to Solve: OEIS A398403](https://lefttosolve.com/p/oeis-a398403)** · Dec 24  
+Open-math AI-agent project catalogues the conjecture from my OEIS submission as an unsolved Lean proof problem.
 
-### Victory Lap (year-in-review)
+**[Open Math Agents: A398403 reduction PR #159071](https://github.com/lefttosolve2/open-math-agents/pull/159071)** · Dec 9  
+Merged December 9; conditional reduction of my OEIS conjecture uses Schinzel's hypothesis H, not an unconditional proof.
 
-Upon request from the current CMO of Peloton, and indication from my partner (Julianna Garreffa) that a "Year in Review" would be "very cool", I set out to drive and ship this feature on a very tight timeline (~3 weeks, this was before Opus 4.5 became a thing). I managed to convince a high agency PM (Pat Courtney) and together we were able to rally the org, delivering a widely praised, high-visibility member campaign on a hyper-compressed timeline.
+**[Pelo Buddy: Peloton Christmas classes 2026](https://www.pelobuddy.com/christmas-classes-2026/)** · Dec 24  
+Lists six Christmas classes and references LaneDeer.
 
-1. **Pelobuddy** (2025-12): [*Peloton's Year In Review For 2025 ("The Victory Lap") Is Now Available*](https://www.pelobuddy.com/year-review-victory-lap-2025/) (pelobuddy.com) Independent coverage of that year's rollout, walking through the new location in the app, the daily-updating stats, and how to generate a shareable recap image. Note: This product received widespread coverage and Member love on rollout, primarily across Reddit, Facebook, Instagram.
+**[The Clip Out: Lanebreak Festival of Lights](https://theclipout.com/lanebreak-festival-of-lights/)** · Dec 7  
+Reviews an existing Hanukkah Lanebreak ride and its holiday listing; background for LaneDeer, not attribution to my work.
 
-### Peloton IQ Running Launch: Pace Targets, HR Zone Workouts, ReRuns & WHOOP Integration (Sept 2026)
+**[Instagram: Erika's LaneDeer reel](https://www.instagram.com/reel/DhOy8X1Iuff/)** · Dec (day not established)  
+Public member-created video about LaneDeer, the game I conceived and co-developed; noted during its December launch.
 
-My team worked on four pieces of Peloton's big September 2026 running announcement, which I sponsored: personalized pace targets for every interval, heart-rate zone guided workouts, ReRuns (replay an outdoor route's elevation on your Tread), and a two-way WHOOP integration. All of it goes live October 1, 2026. Pelo Buddy covered the whole batch in one podcast episode: **Pelo Buddy TV** (2026-09): [*Episode 285*](https://www.pelobuddy.com/pelo-buddy-tv-episode-285/) (pelobuddy.com) Community podcast roundup of the launch: WHOOP integration, IQ Pace Targets, ReRuns, and HR Zone Workouts.
+**[Reddit: New Christmas-themed Lanebreak called LaneDeer](https://www.reddit.com/r/pelotoncycle/comments/1yo2lux/new_christmas_themed_lanebreak_called_lanedeer/)** · Dec (day not established)  
+Member discussion of the LaneDeer game I co-developed; thread title and event context only.
 
-**IQ Pace Targets** — personalized target speed ranges for every interval in a run, computed from your recent running performance (roughly 10 runs with Personalization on), applied with one tap. Basically Power Zones for the Tread.
+**[Reddit: LaneDeer was so fun](https://www.reddit.com/r/OnePelotonRealSub/comments/1yq7k2b/lane_deer_was_so_fun/)** · Dec (day not established)  
+Member discussion of the holiday game I co-developed; thread context only.
 
-1. **Peloton (official)** (2026-09): [*Peloton Launches Foldable Peloton Tread Flex – Its Most Affordable Treadmill Ever – and New AI-Powered Coaching Features for Runners, Walkers and Hikers*](https://investor.onepeloton.com/news-releases/news-release-details/peloton-launches-foldable-peloton-tread-flex-its-most-affordable) (investor.onepeloton.com) The launch announcement covering the full hardware and software batch.
-2. **The Clip Out** (2026-09): [*Peloton Tread Lineup Expands With 3 New Treadmills*](https://theclipout.com/peloton-tread-lineup-flex-vision-launch/) (theclipout.com) Independent launch-week explainer of the new tread lineup and IQ software features.
-3. **Engadget** (2026-09): [*Peloton Has Made A Foldable (Treadmill)*](https://www.engadget.com/2264548/peloton-tread-flex-vision-launch/) (engadget.com) Hands-on launch coverage from IFA Berlin, confirming Pace Targets ship on all three new treads.
-4. **Stuff** (2026-09): [*Peloton has three new treadmills but it's the fold-away one that has me hooked*](https://www.stuff.tv/features/peloton-has-three-new-treadmills-but-its-the-fold-away-one-that-has-me-hooked/) (stuff.tv) Launch coverage walking through the new Peloton IQ software additions.
-5. **The Sun** (2026-09): [*Peloton invents SHRINKING treadmill that folds up to fit in small homes*](https://www.thesun.co.uk/tech/40454331/peloton-invents-shrinking-treadmill-folds-small-homes/) (thesun.co.uk) Mainstream UK coverage of the launch batch (also in the Irish and Scottish editions).
-6. **Pelo Buddy** (2026-09): [*Peloton IQ Pace Targets Add More Personalized Running Speed Ranges*](https://www.pelobuddy.com/peloton-iq-pace-targets/) (pelobuddy.com) Community-press deep dive: the 10-run minimum, the "IQ Current" indicator, tap-to-apply shortcuts, and pre-class suggestions.
+**[Reddit: Member gamification discussion](https://www.reddit.com/r/OnePelotonRealSub/comments/1ys2xax/please_stop_trying_to_make_a_debbie_gibson/)** · Dec (day not established)  
+Discussion linked to the LaneDeer launch; thread context only, not evidence of retention.
 
-**Heart Rate Zone Workouts** — a new "Just Guidance" workout format for Zone 2 cardiovascular training, guided by live heart-rate data from your connected watch instead of fixed speed/incline targets.
+**[Got2Run4Me: Merry Fitmas Runfessions](https://got2run4me.com/2026/12/25/merry-fitmas-runfessions/)** · Dec 25  
+Running blogger discusses the year-end recap and criticizes the graphics and gameplay of LaneDeer, which I conceived and co-developed.
 
-1. **Peloton (official)** (2026-09): [*Peloton Launches Foldable Peloton Tread Flex – Its Most Affordable Treadmill Ever – and New AI-Powered Coaching Features for Runners, Walkers and Hikers*](https://investor.onepeloton.com/news-releases/news-release-details/peloton-launches-foldable-peloton-tread-flex-its-most-affordable) (investor.onepeloton.com) The launch announcement covering the full hardware and software batch.
-2. **The Clip Out** (2026-09): [*Peloton Tread Lineup Expands With 3 New Treadmills*](https://theclipout.com/peloton-tread-lineup-flex-vision-launch/) (theclipout.com) Independent launch-week explainer of the new tread lineup and IQ software features.
-3. **Engadget** (2026-09): [*Peloton Has Made A Foldable (Treadmill)*](https://www.engadget.com/2264548/peloton-tread-flex-vision-launch/) (engadget.com) Hands-on launch coverage from IFA Berlin, noting Zone 2 training was a top member request.
-4. **Stuff** (2026-09): [*Peloton has three new treadmills but it's the fold-away one that has me hooked*](https://www.stuff.tv/features/peloton-has-three-new-treadmills-but-its-the-fold-away-one-that-has-me-hooked/) (stuff.tv) Launch coverage walking through the new Peloton IQ software additions.
-5. **The Sun** (2026-09): [*Peloton invents SHRINKING treadmill that folds up to fit in small homes*](https://www.thesun.co.uk/tech/40454331/peloton-invents-shrinking-treadmill-folds-small-homes/) (thesun.co.uk) Mainstream UK coverage of the launch batch (also in the Irish and Scottish editions).
-6. **Pelo Buddy** (2026-09): [*Peloton Adding Heart Rate Zone Workouts (with Guided Zone 2 Training) on Peloton Tread*](https://www.pelobuddy.com/peloton-heart-rate-zone-workouts/) (pelobuddy.com) Community-press walkthrough: Guidance-based Zone 2 format, custom zone ranges in your profile, works on all Tread models with no new hardware needed.
+### November
 
-**ReRuns** — sync an outdoor route's incline/elevation data (tracked via the Peloton app, e.g. on an Apple Watch) to any Peloton Tread, which recreates the hills and gradients indoors. Ships with pre-loaded routes, including TCS New York City Marathon segments built with New York Road Runners.
+**[SEC: Peloton Q1 FY2027 earnings release](https://www.sec.gov/Archives/edgar/data/1639825/000163982526000045/q1fy2027earningspressrelea.htm)** · Nov 5  
+Company earnings release highlights ReRuns and IQ Pace Targets, features I co-conceived or prototyped and sponsored; public filing excerpt verified.
 
-1. **Peloton (official)** (2026-09): [*Peloton Launches Foldable Peloton Tread Flex – Its Most Affordable Treadmill Ever – and New AI-Powered Coaching Features for Runners, Walkers and Hikers*](https://investor.onepeloton.com/news-releases/news-release-details/peloton-launches-foldable-peloton-tread-flex-its-most-affordable) (investor.onepeloton.com) The launch announcement covering the full hardware and software batch.
-2. **The Clip Out** (2026-09): [*Peloton Tread Lineup Expands With 3 New Treadmills*](https://theclipout.com/peloton-tread-lineup-flex-vision-launch/) (theclipout.com) Independent launch-week explainer, with the NYRR partnership detail.
-3. **Engadget** (2026-09): [*Peloton Has Made A Foldable (Treadmill)*](https://www.engadget.com/2264548/peloton-tread-flex-vision-launch/) (engadget.com) Hands-on launch coverage from IFA Berlin.
-4. **Stuff** (2026-09): [*Peloton has three new treadmills but it's the fold-away one that has me hooked*](https://www.stuff.tv/features/peloton-has-three-new-treadmills-but-its-the-fold-away-one-that-has-me-hooked/) (stuff.tv) Launch coverage calling ReRuns the feature that got the author most excited.
-5. **The Sun** (2026-09): [*Peloton invents SHRINKING treadmill that folds up to fit in small homes*](https://www.thesun.co.uk/tech/40454331/peloton-invents-shrinking-treadmill-folds-small-homes/) (thesun.co.uk) Mainstream UK coverage of the launch batch (also in the Irish and Scottish editions).
-6. **Pelo Buddy** (2026-09): [*Peloton ReRuns Feature Lets You Recreate Race Courses & Outdoor Route Elevation on Your Tread*](https://www.pelobuddy.com/peloton-reruns-feature/) (pelobuddy.com) Community-press deep dive: route sources (Peloton, Garmin, Apple Health, WHOOP), the Discover tab with featured courses, auto-incline on the Tread, and the NYC Marathon course in the works.
+**[Pelo Buddy: Training Load in the Peloton app](https://www.pelobuddy.com/peloton-app-profile-training-load/)** · Nov 3  
+Reports the redesigned dashboard and Training Load metric, related to my team's sports-science work.
 
-**WHOOP Integration** — two-way sync: Peloton workouts flow into WHOOP's recovery and strain metrics, and WHOOP heart-rate data flows back into Peloton. The first new wearable partner since Peloton IQ launched, joining Garmin, Apple Health, and Fitbit.
+**[The Clip Out: Peloton dashboard tracks progress](https://theclipout.com/peloton-dashboard-update/)** · Nov 16  
+Reports dashboard changes and Training Load, related to the sports-science work I contributed to.
 
-1. **Peloton (official)** (2026-09): [*Peloton Launches Foldable Peloton Tread Flex – Its Most Affordable Treadmill Ever – and New AI-Powered Coaching Features for Runners, Walkers and Hikers*](https://investor.onepeloton.com/news-releases/news-release-details/peloton-launches-foldable-peloton-tread-flex-its-most-affordable) (investor.onepeloton.com) The launch announcement covering the full hardware and software batch.
-2. **The Clip Out** (2026-09): [*Peloton Tread Lineup Expands With 3 New Treadmills*](https://theclipout.com/peloton-tread-lineup-flex-vision-launch/) (theclipout.com) Independent launch-week explainer, with the two-way sync detail.
-3. **Engadget** (2026-09): [*Peloton Has Made A Foldable (Treadmill)*](https://www.engadget.com/2264548/peloton-tread-flex-vision-launch/) (engadget.com) Hands-on launch coverage from IFA Berlin.
-4. **CNN** (2026-09): [*Peloton is releasing its cheapest treadmill yet as it bets on running for a turnaround*](https://www.cnn.com/2026/09/22/business/peloton-new-tread) (cnn.com) General-news coverage of the launch, noting the expanded WHOOP integration.
-5. **Stuff** (2026-09): [*Peloton has three new treadmills but it's the fold-away one that has me hooked*](https://www.stuff.tv/features/peloton-has-three-new-treadmills-but-its-the-fold-away-one-that-has-me-hooked/) (stuff.tv) Launch coverage walking through the new Peloton IQ software additions.
-6. **Pelo Buddy** (2026-09): [*Peloton Announces WHOOP Integration for Two-Way Workout Syncing & ReRuns*](https://www.pelobuddy.com/peloton-whoop-integration/) (pelobuddy.com) Community-press deep dive: live today (Sept 22, ahead of the Oct 1 batch), two-way sync, WHOOP as a ReRuns route source, and Stern's "playing Switzerland" wearable strategy.
+**[OEIS A399557: Gap semiprime sandwiches](https://oeis.org/A399557)** · Nov 1  
+Approved sequence I authored, recording the smallest eligible starting prime for each even gap.
 
-### Peloton AI Assistant Integrations: ChatGPT, Meta Muse & Google Gemini (2025-2026)
+**[Open Math Agents: Lean statement for A398403](https://github.com/lefttosolve2/open-math-agents/blob/main/statements/oeis-a398403.lean)** · Nov 28  
+Formal statement of my OEIS conjecture from the November 28 merge; theorem remains unproved in the file.
 
-Peloton inside every AI assistant. In under a year: a built-in ChatGPT app, a ChatGPT Health launch partnership, a connector in Meta's new Muse agent, and a Connected App in Google Gemini. All four let members find classes, build training plans, and schedule workouts conversationally, without opening the Peloton app.
+**[Open Math Agents: A398403 formalization PR #2917](https://github.com/lefttosolve2/open-math-agents/pull/2917)** · Nov 28  
+An AI-agent project formalized my OEIS A398403 infinitude conjecture in Lean; merged November 28, not a proof.
 
-**ChatGPT** — Peloton joined ChatGPT as a built-in app in November 2025 ("Peloton, can you recommend workouts for marathon training"), then signed on as a launch partner for ChatGPT Health in January 2026, where class recommendations can factor in health context like injury recovery or recent output trends.
+### October
 
-1. **Digital Trends** (2025-11): [*ChatGPT now lets you plan workouts and trips with Peloton and Tripadvisor*](https://www.digitaltrends.com/cool-tech/chatgpt-now-lets-you-plan-workouts-and-trips-with-peloton-and-tripadvisor/) (digitaltrends.com) Launch coverage of Peloton and Tripadvisor as new built-in ChatGPT apps.
-2. **Tom's Guide** (2025-11): [*TripAdvisor and Peloton are ChatGPT's first built-in apps - Apple and Google should be worried*](https://www.tomsguide.com/ai/tripadvisor-and-peloton-are-chatgpts-first-built-in-apps-apple-and-google-should-be-worried) (tomsguide.com) Early coverage framing the app integrations as a platform play.
-3. **Pelo Buddy** (2026-01): [*Peloton is part of new ChatGPT Health features*](https://www.pelobuddy.com/peloton-chatgpt-health/) (pelobuddy.com) Community-press rundown: Peloton as a ChatGPT Health launch partner, recommending classes from health history.
-4. **Athletech News** (2026-01): [*ChatGPT Health Debuts With Peloton, Weight Watchers as Early Partners*](https://athletechnews.com/chatgpt-health-debuts-with-peloton-weight-watchers-as-early-partners/) (athletechnews.com) Trade coverage of the Health launch, noting the tie-in with Peloton IQ coaching.
+<span id="reference-oeis-twin"></span>★ **[OEIS A401114: Twin square semiprime sandwiches](https://oeis.org/A401114)** · Oct 15  
+Approved sequence I authored, recording primes whose twin also begins a square semiprime sandwich.
 
-**Meta Muse** — Peloton is a launch connector in Meta's Muse personal AI agent (Sept 2026): browse classes by instructor, discipline, or music style, check upcoming live classes, and book, reschedule, or cancel workouts through the agent. Auth runs through Peloton's own OAuth page, and Muse also supports MCP-based custom connectors.
+**[Taq Karim: Twin Semiprime Square Sandwiches](https://mottaquikarim.github.io/dev/posts/twin-semiprime-square-sandwiches/)** · Oct 25  
+My technical post exploring the twin-prime case, modular restriction and subsequent gap analysis.
 
-1. **The Clip Out** (2026-09): [*Peloton Muse Partnership Launches on Meta's New AI Agent*](https://theclipout.com/peloton-muse-partnership/) (theclipout.com) Independent explainer: what Muse is, and the partnership-not-a-feature distinction.
-2. **Pelo Buddy** (2026-09): [*First Look at Peloton Integration in Meta's New Muse AI Agent App*](https://www.pelobuddy.com/muse-peloton-first-look/) (pelobuddy.com) Hands-on first look: class search, schedule management, permission controls, and current limitations (no workout-history read).
-3. **Peloton (official)** (2026-10): [*Discovering Your Next Great Workout Is Easier Than Ever with New AI Integrations*](https://www.onepeloton.com/blog/new-gemini-meta-ai-integrations-2026) (onepeloton.com) Peloton's own launch post for the Muse and Gemini integrations: ask for a class, get a personalized recommendation, and have it added to your schedule without opening the app.
+**[Taq Karim: Twin sandwich gap analysis](https://mottaquikarim.github.io/dev/posts/twin-semiprime-square-sandwiches/#is-there-any-gap-number-g-greater-than-2-that-satisfies-our-condition)** · Oct 25  
+Direct section link within the October 25, 2026 article concerning even gaps.
 
-**Google Gemini** — Peloton joined Gemini's Connected Apps wave on September 23, 2026, in the Lifestyle category: search for classes, add them to your Peloton schedule, and create multi-day training plans via @mention or plain request. Rolling out gradually; Gemini also supports MCP-based custom apps.
+**[OEIS A398403: Square semiprime sandwich chains](https://oeis.org/A398403)** · Oct 26  
+An approved sequence I authored, exploring primes whose associated prime also begins a square semiprime triplet.
 
-1. **Pelo Buddy** (2026-09): [*Peloton Added as Connected App for Google Gemini AI for Class Search, Scheduling & Training Plans*](https://www.pelobuddy.com/peloton-google-gemini-integration/) (pelobuddy.com) Community-press deep dive: what the integration does, the gradual rollout, and how to enable it.
-2. **The Clip Out** (2026-09): [*Peloton Gemini Integration Launches With Class Scheduling*](https://theclipout.com/peloton-gemini-integration-launches/) (theclipout.com) Independent launch coverage, noting it extends Peloton's AI strategy alongside Muse and ChatGPT.
-3. **Peloton (official)** (2026-10): [*Discovering Your Next Great Workout Is Easier Than Ever with New AI Integrations*](https://www.onepeloton.com/blog/new-gemini-meta-ai-integrations-2026) (onepeloton.com) Peloton's own launch post for the Gemini and Muse integrations: class discovery and scheduling through Gemini, plus the Fitbit/Google Health activity sync.
-4. **Google (official)** (2026-09): [*New connected apps roll out to Gemini*](https://blog.google/innovation-and-ai/products/gemini-app/new-connected-apps-gemini/) (blog.google) Google's own announcement on The Keyword: Peloton named in the Lifestyle category ("plan workouts with Peloton") in the Sep 23 Connected Apps wave, alongside apartments.com, Experian, and SeatGeek.
+**[Peloton: Gemini and Meta AI integrations](https://www.onepeloton.com/blog/new-gemini-meta-ai-integrations-2026)** · Oct 16  
+Company article explains workout discovery and scheduling through Gemini and Muse. Context for the assistant integrations, not individual attribution.
 
-## Wordle Reverse Engineering & Secondary Press Coverage
+**[Wordleverse: Wordle Time Machine](https://wordleverse.net/games/wordle-time-machine)** · Oct 22  
+Directory entry submitted October 22, 2026, linking my original Wordle Time Machine.
 
-*Back when Wordle was everywhere, I accidentally played a day's puzzle without my partner, Julianna. She was not pleased! As an olive branch, I reverse-engineered the client-side game logic and built "Wordle Time Machine." By monkey-patching JavaScript's Date object, I exposed the full 2,315-word solution array (including "Day 0"), allowing anyone to play any past or future game by calendar date.  Turns out this was something people really wanted: I casually tweeted about it which triggered an organic wave of coverage across (medium)stream tech press.*
+**[Wordleverse: Wordle With Friends](https://wordleverse.net/games/wordle-with-friends)** · Oct 22  
+Directory entry submitted October 22, 2026, linking my Wordle With Friends game.
 
-1. [**Original Post: Reverse Engineering Wordle**](https://mottaquikarim.github.io/dev/posts/reverse-engineering-wordle/) (2022-01) (mottaquikarim.github.io) The core technical post dissecting Wordle's client-side JavaScript bundle, extracting the array of 2,315 solutions, and mapping date offset logic back to June 19, 2021. It's a technical but fun read, if I do say so myself.
-2. [**Wordle Time Machine Application**](https://mottaquikarim.github.io/wordle_timemachine/) (2022-01) (mottaquikarim.github.io) The (still!) functional tool built on top of the teardown: an interactive web application allowing users to play past or future Wordle puzzles by calendar date.
-3. **Nerdschalk** (2022-01): [*Wordle Unlimited Games*](https://nerdschalk.com/wordle-unlimited-games-play-wordle-more-than-once-a-day-and-more-with-these-tips/) (nerdschalk.com) Feature article crediting the reverse-engineering of all 2,315 stock words, citing the "Day 0" archive, and embedding my original launch tweet, the first of four independent outlets to cover this unprompted.
-4. **Nerdschalk** (2022-02): [*6 Ways to Play Old Wordle Puzzles*](https://nerdschalk.com/5-ways-to-play-old-wordle-puzzles-on-your-pc-and-phone/) (nerdschalk.com) Follow-up step-by-step consumer guide recommending Wordle Time Machine as a primary archive resource.
-5. **TwoAverageGamers** (2022-04): [*How to Play Old Wordle Puzzles*](https://www.twoaveragegamers.com/how-to-play-old-wordle-puzzles/) (twoaveragegamers.com) Media feature highlighting the "Unofficial Wordle Time Machine by Taq Karim."
-6. **Alphr** (2022-07): [*How to Play Old Wordle Games*](https://www.alphr.com/play-old-wordle-games/) (alphr.com) Tech guide recommending the archive as a top method for playing past puzzles, a third independent outlet, five months after launch, meaning durable interest rather than a one-day spike.
-7. **Gamer Journalist** (2022-05): [*Can You Play Old Wordles? Archives & Past Puzzles*](https://gamerjournalist.com/how-to-play-old-wordle/) (gamerjournalist.com) Independent guide naming my Wordle Time Machine as its first option for playing historical Wordle puzzles.
-8. **The Journal of Wordplay** (2024-05): [*Wordle Gets Mad* (Issue #5, p. 14)](https://www.journalofwordplay.com/TJoW5.pdf#page=15) (journalofwordplay.com) Editor T Campbell credits my 2022 instructions for his own experiment in building a Wordle game.
+### September
 
-## Other Consumer Games & Products
+<span id="reference-techstrong-ai"></span>★ **[Techstrong TV: Inside Peloton's AI Enablement Platform](https://techstrong.tv/videos/interviews/ai-enablement-platform-peloton-taq-karim)** · Sep 8  
+Alan Shimel interviews me about Quarry, Bureau and safe model access. Public transcript/excerpt verified.
 
-1. [**Freestyle**](https://playfreestyle.co/) (Ongoing) (playfreestyle.co) Daily rhyming word puzzle designed and built end-to-end (for Julianna! Who came up with the idea), powered by a custom, multi-tier dynamic phonetic-matching lookup engine that I implemented after crawling millions of pages of words.
-2. [**Product Hunt Launch: Freestyle**](https://www.producthunt.com/products/freestyle-2) (2024-01) (producthunt.com) Co-launched with Julianna, initially I was disappointed by the reaction but having looked at it again: 107 points, #26 day rank, 78 followers, with unsolicited praise in the comments from unaffiliated makers, one noting they'd use it to practice rhyme in copywriting, another describing spending 30 minutes playing it one morning. Pretty cool!
+**[Techstrong TV: AI Enablement Platform (video)](https://www.youtube.com/watch?v=8rI4KUzxgIk)** · Sep 8  
+Video listing names me as the interview guest; public description verified.
 
-<!-- end list -->
+**[Ro: Hot Server Summer](https://ro.co/tech/hot-server-summer/)** · Sep 2  
+Corporate recap names me among the speakers on handling traffic spikes; event held August 4, 2026.
 
-1. **TrendHunter** (2024-01): [*Daily Word Games — Make as Many Rhymes as Possible with 'Freestyle'*](https://www.trendhunter.com/trends/daily-word-games) (trendhunter.com) Independent editorial trend write-up (not a submission-based directory) by a named author, analyzing Freestyle's mechanics, community design, and market positioning, this was real press, from someone unaffiliated with me/the game who chose to write about it. Also neat!
-2. [**Web Game Dev Newsletter, Issue #030**](https://buttondown.com/webgamedev/archive/issue-030/) (2026-03) (buttondown.com) Listed in the "Games" section alongside other notable indie web releases of the month, editorial curation by a niche but respected gamedev newsletter.
-3. **Word-game aggregator listings, unsubmitted** (Ongoing) — [The Dles](https://dles.aukspot.com/) (dles.aukspot.com), a widely used curated index of 750+ daily games where Freestyle sits in the Words category next to NYT Wordle and Connections, plus likewordle.com, guessdle.app, playlin.io, and daily-games.app. None of these were submitted by me, organic discovery and indexing by third-party curators, a small but real signal of reach in the "Wordle-alike" ecosystem.
-4. **BuzzFeed** (2022-02): [*Just 7 Wordle Clones For When You've Guessed The "Word Of The Day" But Need More*](https://www.buzzfeed.com/tori_honore/actually-fun-wordle-clones) (buzzfeed.com) Independent editorial coverage of Wordle With Friends (a separate project from Wordle Time Machine), featuring it first in a list of seven play-tested Wordle alternatives and highlighting the ability to share custom puzzles.
-5. **Datormagazin** (2019-01): [*Resurser på webben: Anteckna i webbläsaren – nu med lagring*](https://www.datormagazin.se/2019/resurser-pa-webben-anteckna-i-webblasaren-nu-med-lagring/) (datormagazin.se) Swedish computing magazine's web resources column independently featured tabNotes, my browser-based scratchpad with persistent storage, linking directly to the project.
+**[Peloton: Tread Flex and Vision lineup announcement](https://investor.onepeloton.com/news-releases/news-release-details/peloton-launches-foldable-peloton-tread-flex-its-most-affordable)** · Sep 22  
+Company announcement of the new treadmills and running software; I co-conceived ReRuns and sponsored my team's work on Pace Targets, heart-rate zone workouts and WHOOP.
 
-## Systems Writing, Language Cores & Applied Math
+**[Pelo Buddy: ReRuns](https://www.pelobuddy.com/peloton-reruns-feature/)** · Sep 22  
+Explains recreating outdoor route elevations on a Tread. I co-conceived ReRuns with Francis and Varun, building on Garmin ingestion and WebView work I helped establish.
 
-I like to hack at things or think about math for fun. I'll usually write up the results that are interesting enough to share, some of the cooler findings are listed below.
+**[Pelo Buddy: IQ Pace Targets](https://www.pelobuddy.com/peloton-iq-pace-targets/)** · Sep 22  
+Reports individualized running speed ranges. I implemented an early personalized backend prototype and sponsored the subsequent feature work.
 
-1. [**The Semiprime Sandwich**](https://mottaquikarim.github.io/dev/posts/the-semiprime-sandwich/) (2022-11) (mottaquikarim.github.io) Number theory research write-up and proof establishing that the longest chain of consecutive distinct semiprimes is exactly 3. Inspired by a convo with my buddy [Chai Medicherla](https://www.linkedin.com/in/cmedicherla/) about birthdays and aging in our 30s.
-2. [**Hacking the COVID Appointment Queue**](https://mottaquikarim.github.io/dev/posts/hacking-the-covid-appointment-queue/) (2021-02) (mottaquikarim.github.io) Reverse-engineering teardown of scheduling portal queue logic, polling intervals, and automated booking tokens to secure appointments for my mother-in-law and mother, both who were in the "Group 1" allocation of individuals at high risk from COVID. Fun story: while I did not make this available broadly for fear of misuse, I did share with someone on twitter who's mother had Asthma and with my approach, he was able to secure an appointment for her to get the jab as well. Gg.
-3. [**You might not be using json.Decoder correctly in golang**](https://mottaquikarim.github.io/dev/posts/you-might-not-be-using-json-decoder-correctly-in-golang/) (2021-01) (mottaquikarim.github.io) I thought I found a bug in the go stdlib! Alas, it was not a bug, just a weird behavior. I know because I obsessed over this a bit and read through reams of the golang stdlib and did a bunch of systems benchmarking exercises, evaluating streamed JSON decoding correctness and memory allocations in Go.
-4. [**esquerydsl Open Source Go Library**](https://github.com/mottaquikarim/esquerydsl) (2020-12) (github.com) Go query builder library for constructing type-safe Elasticsearch Query DSLs (38 stars, 16 forks). I was doing some elasticsearch related work at Oracle at the time and got annoyed by the lack of such a lib, so I wrote one.
-5. [**Perl Core AUTHORS Repository Record**](https://github.com/Perl/perl5/blob/blead/AUTHORS) (2013-03) (github.com) Look ma, I'm a Perl contributor! This is the canonical contributor record (line 1027) in the official Perl 5 repository history, shipping continuously since Perl 5.18.0, permanent credit in one of the most widely used programming language runtimes in the world (...that I contributed some tests and documentation)
-6. [**Perl Core Patch Ticket #12828**](https://github.com/Perl/perl5/issues/12828) (2013-03) (github.com) Primary patch ticket carrying test-suite conversions created during the 2013 NY Perl Hackathon.
-7. [**Hacking Python with Spells from Harry Potter**](https://mottaquikarim.github.io/dev/posts/hacking-python-with-spells-from-harry-potter/) (2021-03) (mottaquikarim.github.io) CPython grammar metaprogramming experiment aliasing key language keywords (accio, lumos, avadakedavra) to built-in operators (companion PR: python/cpython#24947). Not super significant, but a cute idea and I'm glad I tried this (I'm fun at parties, this is partially why!)
-8. [**Extending Python's Builtin C Modules**](https://mottaquikarim.github.io/dev/posts/extending-pythons-builtin-c-modules/) (2021-03) (mottaquikarim.github.io) Systems teardown covering C-extension APIs, memory allocation, and module compilation for Python. I thought I found a bug in the *python* stdlib. Again, no cigar, but learned a ton!
-9. [**A Hack for Transferring Cross-Domain localStorage Data**](https://mottaquikarim.github.io/dev/posts/a-hack-for-transferring-cross-domain-localstorage-data/) (2022-02) (mottaquikarim.github.io) Frontend security post outlining an iframe messaging vector to synchronize client state across domain boundaries. PSA: if you paste `data:text/html,<html contenteditable>` into the Chrome URL bar, you get a simple scratch pad for notes. I was looking for a way to save the notes.
-10. [**Novel Algorithm for Generating Pythagorean Triples**](https://mottaquikarim.github.io/dev/posts/novel-algorithm-for-generating-pythagorean-triples/) (2022-11) (mottaquikarim.github.io) Applied math write-up introducing a parameterized method for generating Pythagorean triples via mental arithmetic patterns. I doubt this is actually novel (or put another way, significant). But, it certainly was a fun exercise!
-11. [**Proving the Squaring Numbers Ending in 5 Trick**](https://mottaquikarim.github.io/dev/posts/proving-the-squaring-numbers-ending-in-5-trick/) (2022-11) (mottaquikarim.github.io) Know the trick for squaring numbers ending in -5 super quick? Every wonder *why* it works? Fret no more, Dear Reader, because I had a similar thought years ago, proved why it works and then wrote about it.
-12. **DECODE Research Software** (source code): [*`RecursiveNamespace` utility*](https://github.com/TuragaLab/DECODE/blob/4c0f38c33681d1c3005bc18bd99a11f46d30f1c1/decode/utils/types.py#L7-L11) (github.com) My article on extending Python's SimpleNamespace is credited as the inspiration for this utility in DECODE, the open-source deep learning microscopy software associated with a [2021 Nature Methods paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC7611669/). The attribution is in the software's source-code documentation, not the paper itself.
+**[The Clip Out: IQ Pace Targets](https://theclipout.com/peloton-iq-pace-targets-explained/)** · Sep 23  
+Explains personalized pace targets after about ten runs. I implemented early backend R&D and sponsored the subsequent feature work.
 
-## Keynotes, Public Speaking & Academia
+**[Pelo Buddy: Heart rate zone workouts](https://www.pelobuddy.com/peloton-heart-rate-zone-workouts/)** · Sep 22  
+Reports guided Zone 2 and interval sessions; I sponsored my team's work on these heart-rate zone workouts.
 
-Pre-pandemic, I did an entire talk circuit about my work at PlaceExchange, using AWS Lambda functions to build and deploy (at scale) an ad auction platform for serving programmatic ads to digital billboards and signage. I've also had a very successful (but now paused) second career as a teacher and professor.
+**[Pelo Buddy: WHOOP integration](https://www.pelobuddy.com/peloton-whoop-integration/)** · Sep 22  
+Reports two-way WHOOP syncing and outdoor routes as a ReRuns source; I sponsored my team's integration work.
 
-1. [**AWS re:Invent 2019 (SVS209-S) Video**](https://www.youtube.com/watch?v=2PzqC_N8rCg) (2019-12) (youtube.com) Recorded main-stage presentation presenting serverless programmatic auction platforms managing global edge devices at Place Exchange.
-2. [**AWS re:Invent 2019 (SVS209-S) Presentation Deck**](https://d1.awsstatic.com/events/reinvent/2019/Powering_digital_billboards_with_serverless_SVS209-S.pdf) (2019-12) (awsstatic.com) Official AWS presentation slides on high-throughput serverless architectures.
-3. **Speaker Deck** (2019-12): [*Take it to the LIMIT! Lessons Learned After 2 Years of Serverless in Production*](https://speakerdeck.com/mottaquikarim) (speakerdeck.com) Slide deck detailing real-world architectural failures, limits, and patterns in high-volume serverless environments.
-4. [**DevOpsDays Des Moines Speaker Profile**](https://devopsdays.org/events/2020-des-moines/speakers/mottaqui-karim/) (2020-05) (devopsdays.org) Speaker profile for enterprise deployment and system operations talks.
-5. [**DevOpsDays Hartford Speaker Profile**](https://devopsdays.org/events/2019-hartford/speakers/mottaqui-karim/) (2019-10) (devopsdays.org) Speaker profile on scaling continuous delivery and serverless infrastructure.
-6. [**Baruch College (CUNY) Faculty Profile**](https://www.baruch.cuny.edu/profiles/faculty/Mottaqui-Karim) (Ongoing) (baruch.cuny.edu) Official academic profile as Adjunct Lecturer in the Paul H. Chook Department of Information Systems and Statistics.
-7. [**General Assembly Front-End Web Development Materials**](https://github.com/FEWDMaterials) (2015–2020) (github.com) Open curriculum, starter kits, and lecture code repositories for web development immersive tracks.
-8. [**RateMyProfessors (Baruch CIS)**](https://www.ratemyprofessors.com/professor/2637751) (2020–2022) (ratemyprofessors.com) Independent student review profile: 4.8 / 5.0 across 44 reviews, 98% Would Take Again, turns out people liked my professing!
+**[WHOOP: Expanded integrations with Peloton and Zwift](https://www.whoop.com/us/en/press-center/whoop-expands-integrations-with-peloton-and-zwift-integrations/)** · Sep (day not established)  
+Partner announcement of expanded WHOOP integrations; I sponsored my team's work on the Peloton integration. Title and rollout context only.
+
+**[Digital Trends: WHOOP and Peloton workouts in sync](https://www.digitaltrends.com/wearables/whoop-just-made-it-much-easier-to-keep-your-peloton-workouts-in-sync/)** · Sep 22  
+Explains the two-way WHOOP integration, one of the running-launch features I sponsored.
+
+**[The Clip Out: Peloton Tread lineup expands](https://theclipout.com/peloton-tread-lineup-flex-vision-launch/)** · Sep 22  
+Explains the three new treadmills and associated software features.
+
+**[Engadget: Peloton's foldable treadmill](https://www.engadget.com/2264548/peloton-tread-flex-vision-launch/)** · Sep 22  
+Launch coverage of the new Treads and ReRuns, IQ Pace Targets and WHOOP, software features I or my team contributed to.
+
+**[T3: Peloton's AI-powered treadmill and ReRuns](https://www.t3.com/active/peloton-vision-launch-0926)** · Sep 22  
+Reports running features including ReRuns, which I co-conceived with Francis and Varun.
+
+**[Tom's Guide: Peloton's foldable treadmill](https://www.tomsguide.com/wellness/fitness/peloton-finally-releases-a-treadmill-that-i-can-sorta-afford-and-it-sorta-folds-too)** · Sep 22  
+Launch coverage of the Tread Flex and new running experience.
+
+**[CNN: Peloton's cheaper treadmill](https://www.cnn.com/2026/09/22/business/peloton-new-tread)** · Sep 22  
+Business coverage of the foldable Tread and running strategy.
+
+**[7NEWS Australia: Peloton's three new treadmills](https://7news.com.au/7you/health-fitness/exclusive-peloton-to-launch-three-new-treadmills-including-foldable-affordable-option-and-ai-powered-tread-to-help-you-with-your-goals-c-22906551.amp)** · Sep 22  
+Australian launch report and hands-on discussion of the running hardware.
+
+**[CHIP: Peloton expands treadmill lineup](https://www.chip.de/news/gesundheit-fitness/peloton-erweitert-laufband-sortiment-eines-spart-platz-eines-wird-zum-laufcoach_e67bab26-dcb1-4025-a8ba-bd24faae1eb0.html)** · Sep 29  
+German-language coverage of foldable hardware and running-coach capabilities.
+
+**[Stuff: Peloton's three new treadmills](https://www.stuff.tv/features/peloton-has-three-new-treadmills-but-its-the-fold-away-one-that-has-me-hooked/)** · Sep (day not established)  
+Launch coverage and reviewer interest in ReRuns; public excerpt verified.
+
+**[Wareable: Peloton Tread Flex and Vision](https://www.wareable.com/running/peloton-tread-flex-vision-plus-treadmills-announcement-launch-availability-details-price)** · Sep (day not established)  
+Hardware launch report; title and rollout context only.
+
+**[The Sun: Peloton's shrinking treadmill](https://www.thesun.co.uk/tech/40454331/peloton-invents-shrinking-treadmill-folds-small-homes/)** · Sep (day not established)  
+UK launch coverage; title and original reference context only.
+
+**[Men's Fitness: Peloton's new treadmill lineup](https://www.mensfitness.com/gear/pelotons-new-treadmill-lineup-has-one-for-every-kind-of-runner)** · Sep (day not established)  
+Launch coverage; title and event context only.
+
+**[Pelo Buddy TV: Episode 285](https://www.pelobuddy.com/pelo-buddy-tv-episode-285/)** · Sep 22  
+Podcast episode covers new treadmills, WHOOP, heart-rate zone classes, Pace Targets and ReRuns.
+
+**[The Clip Out: Peloton Tri tag and badge](https://theclipout.com/peloton-tri-2026-leaderboard-tag-badge/)** · Sep 18  
+Pre-event report explains the Tri leaderboard, combined output and results; I contributed to implementing those capabilities.
+
+**[The Clip Out: Peloton Tri returns](https://theclipout.com/peloton-tri-2026-recap/)** · Sep 25  
+Recaps the September 19 Tri and its cumulative scoring across rowing, cycling and running; I contributed to implementation of the leaderboard, live display and personalized results.
+
+**[The Clip Out: Peloton Muse partnership](https://theclipout.com/peloton-muse-partnership/)** · Sep 8  
+Reports class discovery and workflow integration in Meta's AI assistant.
+
+**[Pelo Buddy: First look at Muse](https://www.pelobuddy.com/muse-peloton-first-look/)** · Sep (day not established)  
+Reports the Meta Muse integration; title and launch context only.
+
+**[Google: New Connected Apps for Gemini](https://blog.google/innovation-and-ai/products/gemini-app/new-connected-apps-gemini/)** · Sep 23  
+Partner announcement includes Peloton in the expanded Connected Apps lineup.
+
+**[The Clip Out: Peloton Gemini integration](https://theclipout.com/peloton-gemini-integration-launches/)** · Sep 24  
+Reports class scheduling and discovery through Gemini.
+
+**[Pelo Buddy: Peloton as a Gemini connected app](https://www.pelobuddy.com/peloton-google-gemini-integration/)** · Sep (day not established)  
+Community report on class search and scheduling; title and launch context only.
+
+**[Digital Trends: Gemini adds Adobe and other apps](https://www.digitaltrends.com/computing/gemini-lands-adobe-as-a-connected-app-letting-you-work-without-juggling-between-apps/)** · Sep 23  
+Reports expanded Gemini Connected Apps, including Peloton.
+
+**[Thurrott: More productivity and lifestyle apps for Gemini](https://www.thurrott.com/a-i/341991/google-gemini-can-now-connect-to-more-productivity-and-lifestyle-apps)** · Sep 23  
+Reports the Connected Apps expansion and includes Peloton.
+
+**[Android Authority: New Gemini connected apps](https://www.androidauthority.com/new-gemini-connected-apps-3714714/)** · Sep (day not established)  
+Launch coverage; title and event context only.
+
+**[Gadgets 360: Gemini connected apps expand](https://www.gadgets360.com/ai/news/gemini-connected-apps-expansion-adobe-picsart-peloton-google-ai-12090462/amp)** · Sep (day not established)  
+Launch coverage naming Peloton; title and event context only.
+
+### August
+
+**[Pelo Buddy: Out-of-class High Fives](https://www.pelobuddy.com/out-of-class-high-fives/)** · Aug 11  
+Reports out-of-class High Fives on devices and the app, a feature supported by our backend engineering work.
+
+**[The Clip Out: How to High Five in class and out](https://theclipout.com/peloton-out-of-class-high-fives/)** · Aug 11  
+Walkthrough of out-of-class High Fives, supported by my organization's backend work.
+
+**[Stock Analysis: Peloton Q4 FY26 earnings call](https://stockanalysis.com/stocks/pton/transcripts/654842-q4-2026/)** · Aug 6  
+Transcript includes company results and member-facing software, including Club Peloton and wearable integrations, both initiatives I contributed to.
+
+### July
+
+<span id="reference-techtarget-testing"></span>★ **[TechTarget: Peloton makes the case for testing in production](https://www.techtarget.com/it-infrastructure/feature/Pelotons-engineering-team-makes-the-case-for-test-in-production)** · Jul 14  
+Kathleen Casey interviews and quotes Alex Niderberg and me on our move to testing directly in production.
+
+**[TechTarget: Testing in production (SearchCloudComputing)](https://www.techtarget.com/searchcloudcomputing/feature/Pelotons-engineering-team-makes-the-case-for-test-in-production)** · Jul 14  
+Alternate URL for Kathleen Casey's feature interviewing Alex Niderberg and me.
+
+**[Kathleen Casey: TechTarget feature on LinkedIn](https://www.linkedin.com/posts/kathleenannecasey_pelotons-engineering-team-makes-the-case-activity-7483167981393297408-LfrH)** · Jul (day not established)  
+The journalist's post names me and summarizes her testing-in-production feature; public excerpt verified.
+
+<span id="reference-aws-live-events"></span>★ **[AWS Industries: How Peloton engineers large live fitness events](https://aws.amazon.com/blogs/industries/how-peloton-engineers-the-worlds-largest-live-fitness-events-on-aws/)** · Jul 20  
+AWS case study I coauthored on production load testing, reliability and Turkey Burn performance. I devised the Tier-0 architecture and conceived AutoLift.
+
+**[Francis Shanahan: Testing in production](https://www.linkedin.com/posts/francisshanahan_engineeringleadership-sitereliabilityengineering-activity-7483156603794399232-aduB)** · Jul (day not established)  
+Peloton CTO Francis Shanahan acknowledges Alex Niderberg, me and our team; public excerpt verified.
+
+**[The Clip Out: Peloton behind-the-scenes engineering](https://theclipout.com/peloton-behind-the-scenes-engineering/)** · Jul 19  
+Names me and summarizes the TechTarget reporting on our production tests and infrastructure savings.
+
+**[Pelo Buddy: How Peloton's engineers keep Turkey Burn from crashing](https://www.pelobuddy.com/peloton-testing-production/)** · Jul 24  
+Names and quotes Alex Niderberg and me on reliability and load testing; public excerpt verified.
+
+<span id="reference-aws-agentic"></span>★ **[AWS Industries: Rebuilding the SDLC for the agentic era](https://aws.amazon.com/blogs/industries/blazing-a-trail-how-peloton-rebuilt-the-sdlc-for-the-agentic-era-with-amazon-bedrock/)** · Jul 29  
+AWS case study I coauthored on Quarry and Bureau, the AI-enablement platforms Tom Mysliwiec and I co-created.
+
+**[Last Week in AWS: United Solved IP Exhaustion](https://www.lastweekinaws.com/newsletter/united-solved-ip-exhaustion-you-won-t-believe-how/)** · Jul 13  
+Corey Quinn's critical commentary on an earlier version of the AWS AI case study I coauthored.
+
+**[Last Week in AWS: Archived AWS case study PDF](https://receipts.lastweekinaws.com/480/74c3e8937aace91033abcff061e260a1d6fe83977c66cf20e25ff99681141d00.pdf)** · Jul (day not established)  
+Earlier version of the AWS article I coauthored, archived by Quinn's newsletter; reference only.
+
+### May
+
+**[The Clip Out: How Peloton software features build loyalty](https://theclipout.com/peloton-software-features-iq-teams-club-peloton/)** · May 11  
+Reports company engagement metrics for IQ, Teams and Club Peloton, initiatives my teams helped deliver.
+
+### March
+
+**[Peloton: Sync workouts with Garmin Connect](https://www.onepeloton.com/blog/sync-with-garmin-connect)** · Mar 12  
+Company announcement of Garmin workout export. Francis and I began the activity-ingestion R&D; my team expanded it into a broader integration capability.
+
+**[TechRadar: Garmin and Peloton sync in both directions](https://www.techradar.com/health-fitness/garmin-and-peloton-devices-now-properly-sync-in-both-directions-giving-you-a-more-accurate-idea-of-your-daily-fitness)** · Mar 11  
+Reports the expanded Garmin synchronization my team delivered, including two-way activity data exchange.
+
+**[Forbes: Garmin gains a new feature](https://www.forbes.com/sites/andrewwilliams/2026/03/09/garmin-gains-a-new-feature-and-peloton-fans-should-take-note/)** · Mar 9  
+Andrew Williams reports workout sync back into Garmin, the expanded integration my team delivered; public summary verified.
+
+**[Notebookcheck: Garmin workout management](https://www.notebookcheck.net/?id=1249694)** · Mar 13  
+Reports Garmin Connect's two-way integration; public reader summary verified.
+
+**[The5krunner: Garmin and Peloton sync](https://the5krunner.com/2026/03/13/garmin-peloton-sync/)** · Mar 13  
+Wearable-integration article; dated URL and published topic, body unavailable.
+
+**[Gadgets & Wearables: Garmin and Peloton sync both ways](https://gadgetsandwearables.com/2026/03/08/garmin-peloton-bi-directional-sync/)** · Mar 8  
+Explains two-way workout synchronization, the expanded capability my team delivered.
+
+**[Web Game Dev Newsletter: Issue 030](https://buttondown.com/webgamedev/archive/issue-030/)** · Mar 17  
+Games newsletter explicitly credits Freestyle to me by name.
+
+### February
+
+**[Alex Niderberg: Personal Trainer launch](https://www.linkedin.com/posts/alex-niderberg_excited-to-see-the-peloton-personal-trainer-activity-7430237267497062400-Bf3q)** · Feb (day not established)  
+Public colleague post names me among Peloton and Trainwell collaborators; Alex led the effort and I sponsored it.
+
+**[Trainwell: Announcing Peloton Personal Trainer](https://help.trainwell.net/en/articles/4658560)** · Feb (day not established)  
+Partner announcement of personalized coaching. I sponsored Alex Niderberg's Peloton team and contributed ideas and architecture; launch month only.
+
+**[Pelo Buddy: Personal Trainer and Trainwell](https://www.pelobuddy.com/personal-trainer-trainwell/)** · Feb 17  
+Reports the Personal Trainer beta, an initiative I sponsored; Alex Niderberg led the Peloton effort.
+
+**[Wellworthy: Peloton matches members with personal trainers](https://wellworthy.com/peloton-personal-trainer/)** · Feb 19  
+Reports Trainwell-powered personal coaching, an initiative I sponsored with Alex's team.
+
+**[Pittsburgh Business Times: Peloton and Trainwell partnership](https://www.bizjournals.com/pittsburgh/news/2026/02/17/peloton-trainwell-partnership.html)** · Feb 17  
+Partnership coverage; date in URL and headline topic, body unavailable.
+
+**[Matt Spettel: Trainwell launch acknowledgment](https://www.linkedin.com/posts/matt-spettel_today-marks-the-biggest-launch-in-trainwell-activity-7429558468006588416-5LXq)** · Feb (day not established)  
+Trainwell CEO thanks the team and discusses the launch; no specific Karim credit in verified excerpt.
+
+**[MarketBeat: Peloton Q2 FY26 earnings call](https://www.marketbeat.com/earnings/reports/2026-2-5-peloton-interactive-inc-stock/)** · Feb 5  
+Earnings-call reference for engagement with Club Peloton, which I prototyped; full transcript unavailable in archive.
+
+### January
+
+**[OpenAI: Introducing ChatGPT Health](https://openai.com/index/introducing-chatgpt-health/)** · Jan 7  
+Partner announcement lists Peloton among the connected wellness services.
+
+**[Athletech News: ChatGPT Health debuts](https://athletechnews.com/chatgpt-health-debuts-with-peloton-weight-watchers-as-early-partners/)** · Jan 8  
+Industry report lists Peloton and Weight Watchers as early partners; related to the ChatGPT app work my teams contributed to.
+
+**[Pelo Buddy: Peloton and ChatGPT Health](https://www.pelobuddy.com/peloton-chatgpt-health/)** · Jan (day not established)  
+Community coverage of the Health integration; title and launch context only.
+
+**[The Verge: OpenAI launches ChatGPT Health](https://www.theverge.com/ai-artificial-intelligence/857640/openai-launches-chatgpt-health-connect-medical-records)** · Jan 7  
+Reports the health-data connections and wellness-app partners.
+
+**[Gizmodo: OpenAI launches ChatGPT Health](https://gizmodo.com/openai-launches-chatgpt-health-wants-access-to-your-medical-records-2000707024)** · Jan 7  
+Reports the new health interface and connected services.
+
+**[Fast Company: OpenAI enters connected health](https://www.fastcompany.com/91470872/openai-connected-health-chatgpt)** · Jan 7  
+Mark Sullivan reports Peloton among ChatGPT Health's wellness apps; public reader summary verified.
+
+**[MacRumors: ChatGPT Health and Apple Health](https://www.macrumors.com/2026/01/07/OPENAI-CHATGPT-HEALTH-APPLE-HEALTH-INTEGRATION/)** · Jan 7  
+Reports the new service and connected fitness partners.
+
+### Month not established
+
+**[Alex Niderberg: Victory Lap retrospective](https://www.linkedin.com/feed/update/urn:li:activity:7436863399298228224/)** · 2026 (month not established)  
+Public colleague post names Pat Courtney and me among contributors to delivering the feature; public excerpt verified.
+
+**[Alex Niderberg: Victory Lap retrospective (post URL)](https://www.linkedin.com/posts/alex-niderberg_reflecting-on-shipping-pelotons-year-in-activity-7436863399298228224-PJ4B)** · 2026 (month not established)  
+Alternate URL for Alex Niderberg's public acknowledgment of Pat Courtney, me and other contributors.
+
+**[Ditto: End-of-year campaign inspiration](https://dittoditto.io/guides/end-of-year-campaigns-inspiration)** · 2026 (month not established)  
+Campaign roundup includes Victory Lap 2025, which Pat Courtney and I helped deliver, and its share-card builder; exact publication date not shown.
+
+**[Alex Niderberg: ChatGPT integration reflection](https://www.linkedin.com/posts/alex-niderberg_reflecting-on-the-launch-of-our-peloton-chatgpt-activity-7432772427866275840-v1gm)** · 2026 (month not established)  
+Alex Niderberg's public reflection acknowledges me among collaborators on launching the ChatGPT integration.
+
+**[SEC: Peloton FY26 proxy statement](https://www.sec.gov/Archives/edgar/data/1639825/000119312526430514/d306661ddef14a.htm)** · 2026 (month not established)  
+Company filing includes Performance Estimates, the feature that grew from sports-science code I developed; filing year only.
+
+**[SEC: Peloton FY26 Form 10-K](https://www.sec.gov/Archives/edgar/data/1639825/000163982526000038/pton-20260630.htm)** · 2026 (month not established)  
+Annual report documents product initiatives; report year, not exact filing date.
+
+## 2025
+
+### December
+
+**[Pelo Buddy: 2025 Victory Lap year in review](https://www.pelobuddy.com/year-review-victory-lap-2025/)** · Dec 22  
+Reports the annual workout recap, daily-updating statistics and shareable images. Pat Courtney and I partnered to deliver this 2025 feature.
+
+### November
+
+**[Digital Trends: ChatGPT plans workouts and trips](https://www.digitaltrends.com/cool-tech/chatgpt-now-lets-you-plan-workouts-and-trips-with-peloton-and-tripadvisor/)** · Nov 6  
+Reports Peloton's ChatGPT app and Tripadvisor; my role on the Peloton launch is reflected in Robin's and Alex's public acknowledgments.
+
+**[Tom's Guide: ChatGPT's built-in apps](https://www.tomsguide.com/ai/tripadvisor-and-peloton-are-chatgpts-first-built-in-apps-apple-and-google-should-be-worried)** · Nov 7  
+Reports the Peloton ChatGPT app launch; Robin and Alex's acknowledgments elsewhere describe my involvement.
+
+**[CIO News: Peloton CTO on ChatGPT integration](https://www.cionews.com/post/francis-shanahan-peloton-chatgpt-ai-integration)** · Nov 19  
+Interviews Francis Shanahan about the ChatGPT integration, a project on which Robin W. and Alex Niderberg publicly acknowledged me.
+
+**[Bullseye: Peloton ChatGPT app review](https://www.trybullseye.ai/blog/chatgpt-app-review-peloton)** · Nov (day not established)  
+Third-party review of the Peloton ChatGPT app; title and launch context only.
+
+**[Pelo Buddy: Cardio Performance Estimates](https://www.pelobuddy.com/cardio-performance-estimates/)** · Nov 16  
+Explains cardio estimates and workout-performance tracking. The feature reused code I developed for sports-science work.
+
+**[Stock Analysis: Peloton Q1 FY26 earnings call](https://stockanalysis.com/stocks/pton/transcripts/371994-q1-2026/)** · Nov 6  
+Transcript reports first-month engagement for Club Peloton, which I prototyped, and growth in Teams engagement.
+
+**[Athletech News: Peloton's quarter and equipment recall](https://athletechnews.com/peloton-strong-quarter-marred-by-another-equipment-recall/)** · Nov 6  
+Earnings coverage reports early uptake of Club Peloton, the loyalty program I prototyped and helped scale.
+
+**[The Clip Out podcast: Did Peloton forget about Lanebreak?](https://theclipout.com/440-did-peloton-forget-about-lanebreak/)** · Nov 29  
+Episode notes include questions about investment in the existing game mode.
+
+### October
+
+**[Peloton: Peloton IQ launch announcement](https://investor.onepeloton.com/news-releases/news-release-details/peloton-enters-new-era-ai-powered-peloton-iq-and-new-product)** · Oct 1  
+Company release covers Club Peloton, Public Teams, wearable integrations and Performance Estimates, software initiatives I or my teams contributed to; public excerpt verified.
+
+**[WIRED: Peloton's hardware and IQ launch](https://www.wired.com/story/peloton-iq-lineup-specs-prices/)** · Oct 1  
+Covers new equipment, coaching, Club Peloton, Teams and wearable integrations; I contributed to these software features, not the hardware.
+
+**[Athletech News: Peloton's AI coaching and equipment overhaul](https://athletechnews.com/peloton-new-era-ai-fitness-coaching-equipment-overhaul/)** · Oct 1  
+Reports the hardware refresh and Peloton IQ launch, including wearable integrations.
+
+**[The Verge: Peloton's hardware and AI fitness launch](https://www.theverge.com/tech/789282/peloton-cross-training-series-hands-on-peloton-iq-ai-fitness)** · Oct 1  
+Hands-on coverage of the new equipment, Peloton IQ and pricing.
+
+**[TechRadar: Peloton hardware refresh and AI coaching](https://www.techradar.com/health-fitness/exercise-equipment/peloton-revamps-loads-of-its-fitness-equipment-introduces-an-ai-powered-coaching-features-and-of-course-hikes-prices)** · Oct 1  
+Reports the 2025 IQ launch, including Performance Estimates and integrations.
+
+**[Wareable: Peloton Cross Training Series and IQ](https://www.wareable.com/sport/peloton-cross-training-series-iq-artificial-intelligence)** · Oct (day not established)  
+Product launch coverage; title and original reference context only.
+
+**[Pelo Buddy: Club Peloton details](https://www.pelobuddy.com/club-peloton-info/)** · Oct 2  
+Launch explainer covers points, tiers and rewards for Club Peloton, which I prototyped and helped scale.
+
+**[T3: Is Club Peloton worth it?](https://www.t3.com/active/club-peloton-explained)** · Oct 6  
+Explains the loyalty tiers and benefits of Club Peloton, a feature I initially prototyped.
+
+**[The Clip Out: Teams, Club Peloton and more](https://theclipout.com/community-features-teams-club-peloton-and-more/)** · Oct 1  
+Reports Peloton's community and recognition features; I prototyped Club Peloton and my organization delivered Public Teams.
+
+**[Robin W.: OpenAI DevDay](https://www.linkedin.com/posts/robinojw_devday-openai-chatgpt-activity-7381043114095845376-n10y)** · Oct (day not established)  
+Robin W.'s public post acknowledges Francis Shanahan and me for entrusting him with implementation alongside OpenAI.
+
+**[OpenAI: Introducing apps in ChatGPT](https://openai.com/index/introducing-apps-in-chatgpt/)** · Oct 6  
+OpenAI announces the Apps SDK and initial app platform; background for the subsequent Peloton integration.
+
+**[Business Insider: OpenAI launches its app store](https://www.businessinsider.com/openai-just-launched-app-store-taking-aim-apple-google-2025-10)** · Oct 6  
+Reports the DevDay app platform and Peloton as an upcoming partner, in connection with our ChatGPT app work.
+
+**[Ars Technica: ChatGPT as a universal app frontend](https://arstechnica.com/ai/2025/10/openai-wants-to-make-chatgpt-into-a-universal-app-frontend/)** · Oct 6  
+Reports OpenAI's Apps SDK and initial partner lineup, including Peloton as an upcoming integration.
+
+**[The Verge: First ChatGPT apps](https://www.theverge.com/news/793081/chagpt-apps-sdk-spotify-zillow-openai)** · Oct 6  
+Reports the initial built-in apps announced at DevDay and lists Peloton as an upcoming app.
+
+### September
+
+**[Pelo Buddy: Garmin integration first look](https://www.pelobuddy.com/garmin-integration-first-look/)** · Sep 17  
+First look at the Garmin ingestion work Francis and I started; later updated for two-way syncing.
+
+**[The Clip Out: Garmin Peloton integration explained](https://theclipout.com/garmin-peloton-integration/)** · Sep 17  
+Explains Garmin connectivity and syncing, a capability my team expanded from the early experiment.
+
+### June
+
+<span id="reference-connected-fitness-patent"></span>★ **[US patent application US20250185088A1](https://patents.google.com/patent/US20250185088A1/en)** · Jun 5  
+Published US application of the same patent family names me as a co-inventor; not a grant. I conceived and implemented the gRPC device-alignment mechanism.
+
+### February
+
+**[Fitt Insider: Peloton rethinks community strategy](https://insider.fitt.co/peloton-public-teams-community-strategy/)** · Feb 11  
+Industry coverage of the public Teams expansion my engineering organization delivered.
+
+### January
+
+**[Peloton: Expansion of Teams](https://www.onepeloton.com/press/articles/peloton-expands-teams-feature-giving-members-even-more-ways-to-build)** · Jan (day not established)  
+Company announcement of expanded Teams, a feature my engineering organization delivered; launch context, original article body unavailable.
+
+**[Fast Company: How Peloton is becoming a social network](https://www.fastcompany.com/91268591/how-peloton-is-becoming-a-social-network-exclusive)** · Jan 29  
+Mark Wilson interviews Peloton CPO Nick Caldwell about public Teams, a feature my engineering organization delivered; public opening verified.
+
+**[T3: Peloton users get a new feature update](https://www.t3.com/active/peloton-users-just-got-a-cool-new-feature-update)** · Jan 30  
+Reports expanded Teams and member discovery, a feature my engineering organization delivered.
+
+## 2024
+
+### May
+
+<span id="reference-journal-wordplay"></span>★ **[The Journal of Wordplay #5: Wordle Gets Mad](https://www.journalofwordplay.com/TJoW5.pdf#page=15)** · May (day not established)  
+Editor T Campbell credits my reverse-engineering instructions in his own Wordle experiment, page 14.
+
+### January
+
+**[Product Hunt: Freestyle launch](https://www.producthunt.com/products/freestyle-2)** · Jan (day not established)  
+Launch listing for Freestyle, which Julianna and I co-created; original reference context, page body unavailable.
+
+**[TrendHunter: Daily word games](https://www.trendhunter.com/trends/daily-word-games)** · Jan (day not established)  
+Editorial listing on Freestyle, the rhyme game Julianna and I created; original reference context only.
+
+## 2023
+
+### November
+
+**[Gamer Tweak: Wordle archive](https://gamertweak.com/play-previous-wordle-games/)** · Nov 10  
+Updated guide recommends my Time Machine for past Wordles.
+
+### September
+
+**[Go Packages: esquerydsl](https://pkg.go.dev/github.com/mottaquikarim/esquerydsl)** · Sep 8  
+Package registry entry for the Go Elasticsearch library I wrote, version published September 2023.
+
+### August
+
+**[WIPO patent application WO2023164261A1](https://patents.google.com/patent/WO2023164261A1/en)** · Aug 31  
+Published international application lists me (Mottaqui Karim) among the co-inventors of a peripheral-device integration platform.
+
+## 2022
+
+### November
+
+**[Taq Karim: Generating Pythagorean triples](https://mottaquikarim.github.io/dev/posts/novel-algorithm-for-generating-pythagorean-triples/)** · Nov 28  
+My derivation of an algorithm for generating Pythagorean triples using the difference-of-squares identity.
+
+**[Taq Karim: The Semiprime Sandwich](https://mottaquikarim.github.io/dev/posts/the-semiprime-sandwich/)** · Nov 20  
+My mathematical investigation of the maximum consecutive run of distinct semiprimes.
+
+### September
+
+**[Taq Karim: Proving the squaring numbers ending in 5 trick](https://mottaquikarim.github.io/dev/posts/proving-the-squaring-numbers-ending-in-5-trick/)** · Sep 4  
+My algebraic derivation of the mental-arithmetic shortcut for squaring numbers ending in 5.
+
+### July
+
+**[Alphr: How to play old Wordle games](https://www.alphr.com/play-old-wordle-games/)** · Jul 7  
+Names my unofficial archive and explains how to play past puzzles.
+
+### May
+
+**[Gamer Journalist: Can you play old Wordles?](https://gamerjournalist.com/how-to-play-old-wordle/)** · May 3  
+Names my unofficial Wordle archive as the first option; verified via the archived copy below.
+
+**[Wayback Machine: Gamer Journalist article](https://web.archive.org/web/20220526021817/https://gamerjournalist.com/how-to-play-old-wordle/)** · May 3  
+Archived copy of the May 3, 2022 article naming and quoting me (snapshot May 26).
+
+### March
+
+**[Nerdschalk: Wordle variants and spinoffs](https://nerdschalk.com/wordle-variants-27-different-types-of-wordle-games-you-can-play/)** · Mar 26  
+Roundup names me as creator of Wordle With Friends and Time Machine.
+
+**[TwoAverageGamers: How to play old Wordle puzzles](https://www.twoaveragegamers.com/how-to-play-old-wordle-puzzles/)** · Mar 7  
+Names my unofficial Time Machine among ways to revisit Wordle puzzles.
+
+**[Peloton: Apple Watch integration](https://www.onepeloton.com/blog/apple-watch-integration)** · Mar 9  
+Company article on Apple Watch workout tracking; background predating the Garmin activity-ingestion work I started with Francis.
+
+### February
+
+<span id="reference-buzzfeed-wordle"></span>★ **[BuzzFeed: Seven Wordle clones](https://www.buzzfeed.com/tori_honore/actually-fun-wordle-clones)** · Feb 9  
+Play-tested roundup lists my Wordle With Friends first and links my GitHub site.
+
+**[Nerdschalk: Six ways to play old Wordle puzzles](https://nerdschalk.com/5-ways-to-play-old-wordle-puzzles-on-your-pc-and-phone/)** · Feb 4  
+Names my Time Machine and explains choosing past puzzle dates.
+
+**[Nerdschalk: Looking for the original Wordle app?](https://nerdschalk.com/looking-for-the-original-wordle-app-and-game-everything-you-need-to-know/)** · Feb 21  
+General Wordle guide names me among creators of unofficial archives.
+
+**[Taq Karim: Transferring cross-domain localStorage data](https://mottaquikarim.github.io/dev/posts/a-hack-for-transferring-cross-domain-localstorage-data/)** · Feb 2  
+My article describes preserving Wordle statistics when migrating to a different browser origin.
+
+### January
+
+**[Taq Karim: Reverse Engineering Wordle](https://mottaquikarim.github.io/dev/posts/reverse-engineering-wordle/)** · Jan 24  
+My technical write-up of Wordle's date-selection logic and the Time Machine I built from it.
+
+**[Wordle Time Machine: Web tool](https://mottaquikarim.github.io/wordle_timemachine/)** · Jan (day not established)  
+My original browser app for playing past Wordle puzzles by date; the site credits me as creator.
+
+**[Nerdschalk: Wordle Unlimited Games](https://nerdschalk.com/wordle-unlimited-games-play-wordle-more-than-once-a-day-and-more-with-these-tips/)** · Jan 27  
+Names me as the creator of the Wordle Time Machine archive.
+
+**[Nerdschalk: Where to find Wordle archives](https://nerdschalk.com/where-to-find-wordle-archive-list-and-how-to-play/)** · Jan 31  
+Names my Time Machine among unofficial archives and credits my reverse engineering.
+
+**[GamesAdda: How to play previous Wordle games](https://gamesadda.in/gaming/play-previous-wordle/)** · Jan 27  
+Lists the unofficial archives I and Devang Thakkar created separately.
+
+**[Alone on a Hill: Wordle alternatives](https://aloneonahill.com/blog/wordle-alternatives)** · Jan 31  
+Dave Child's directory lists my Wordle Time Machine for past puzzles.
+
+### Month not established
+
+**[General Assembly: New York catalog, page 37](https://ga-core.s3.amazonaws.com/cms/files/files/000/005/310/original/2022_NY_Catalog_-v7v1.pdf#page=37)** · 2022 (month not established)  
+Official catalog lists me (Taqqui Karim) as FEWD and JavaScript faculty.
+
+## 2021
+
+### October
+
+**[Ryan Tuck: RecursiveNamespace gist](https://gist.github.com/ryantuck/6c275f42e0efa35e146f35ff1c1697b5)** · Oct 8  
+Independent code example credits my DEV tutorial as its source.
+
+### September
+
+**[Nature Methods: Deep learning enables fast and dense single-molecule localization](https://pmc.ncbi.nlm.nih.gov/articles/PMC7611669/)** · Sep 3  
+Research paper describing DECODE. My tutorial is credited by the software source, not in the paper's author list.
+
+### March
+
+**[Taq Karim: Extending Python's builtin C modules](https://mottaquikarim.github.io/dev/posts/extending-pythons-builtin-c-modules/)** · Mar 17  
+My technical write-up demonstrates building CPython and implementing a custom builtin in C.
+
+**[Taq Karim: Hacking Python with spells from Harry Potter](https://mottaquikarim.github.io/dev/posts/hacking-python-with-spells-from-harry-potter/)** · Mar 20  
+My article explores CPython internals by adding aliases in the parser and builtins.
+
+### February
+
+**[Taq Karim: Hacking the COVID appointment queue](https://mottaquikarim.github.io/dev/posts/hacking-the-covid-appointment-queue/)** · Feb 27  
+My retrospective on helping eligible people locate vaccination appointments.
+
+### January
+
+**[Taq Karim: You might not be using json.Decoder correctly in golang](https://mottaquikarim.github.io/dev/posts/you-might-not-be-using-json-decoder-correctly-in-golang/)** · Jan 24  
+My technical article explains why a single Decode call can miss trailing invalid JSON; legacy URL now returns 404. [Working URL](https://mottaquikarim.github.io/dev/posts/you-might-not-be-using-json.decoder-correctly-in-golang/).
+
+## 2020
+
+### December
+
+**[GitHub: esquerydsl](https://github.com/mottaquikarim/esquerydsl)** · Dec (day not established)  
+My MIT-licensed Go library for type-safe Elasticsearch queries; project date from original reference.
+
+### April
+
+**[DEV: Extending SimpleNamespace for nested dictionaries](https://dev.to/taqkarim/extending-simplenamespace-for-nested-dictionaries-58e8)** · Apr 13  
+My DEV tutorial presents Python code supporting nested dictionaries and lists; subsequently cited by DECODE and Ryan Tuck.
+
+### March
+
+**[Speaker Deck: Lessons learned after two years of serverless in production](https://speakerdeck.com/mottaquikarim/take-it-to-the-limit-lessons-learned-after-2-years-of-serverless-in-production)** · Mar 8  
+My deck describes lessons from a high-throughput serverless advertising exchange.
+
+### Month not established
+
+**[DevOpsDays Des Moines: Speaker profile](https://devopsdays.org/events/2020-des-moines/speakers/mottaqui-karim/)** · 2020 (month not established)  
+Official program names me for Managing Serverless Architecture at Scale.
+
+**[PyTennessee: Managing Serverless Architecture at Scale](https://mottaquikarim.github.io/WEBSITE2/pytn/)** · 2020 (month not established)  
+My event-page slide reference; event year, source body unavailable.
+
+## 2019
+
+### December
+
+**[AWS re:Invent: Powering digital billboards with serverless (slides)](https://d1.awsstatic.com/events/reinvent/2019/Powering_digital_billboards_with_serverless_SVS209-S.pdf)** · Dec (day not established)  
+Indexed slide names Matthew Williams and me (Taqqui Karim) as presenters of session SVS209-S.
+
+**[AWS re:Invent: Powering digital billboards with serverless (video)](https://www.youtube.com/watch?v=2PzqC_N8rCg)** · Dec (day not established)  
+Recording reference for the 2019 session Matthew Williams and I presented; video listing only.
+
+### November
+
+**[Datadog: AWS re:Invent 2019 guide](https://www.datadoghq.com/blog/aws-reinvent-2019-guide/)** · Nov 11  
+Highlights the Place Exchange session I co-presented on a serverless digital-billboard auction platform; the guide covers the session.
+
+### October
+
+**[DevOpsDays Hartford: Building PlaceExchange](https://devopsdays.org/events/2019-hartford/program/mottaqui-karim)** · Oct (day not established)  
+Official conference page names me as speaker on scaling IoT and backend infrastructure.
+
+**[DevOpsDays Hartford: Taq Karim speaker profile](https://devopsdays.org/events/2019-hartford/speakers/mottaqui-karim/)** · Oct (day not established)  
+Official speaker biography lists my Place Exchange talk and teaching background.
+
+**[DevOpsDays Hartford: Building PlaceExchange recording](https://www.youtube.com/watch?v=v0jaf0C657w)** · Oct (day not established)  
+Recording reference for my scheduled Hartford talk; video listing only.
+
+### January
+
+<span id="reference-datormagazin-tabnotes"></span>★ **[Datormagazin: Anteckna i webbläsaren](https://www.datormagazin.se/2019/resurser-pa-webben-anteckna-i-webblasaren-nu-med-lagring/)** · Jan 3  
+Swedish technology magazine highlights tabNotes and links the persistent browser scratchpad I built.
+
+### Month not established
+
+**[Datadog DASH: 2019 talks](https://dash.datadoghq.com/2019/talks/)** · 2019 (month not established)  
+Official program lists my talk on scaling Place Exchange to over 10,000 screens.
+
+**[Datadog DASH: Place Exchange talk recording](https://youtu.be/YVFRi3ODxi4)** · 2019 (month not established)  
+Recording reference for my talk on scaling digital street-side screens, listed in the DASH program.
+
+**[DevOpsDays Boise: Program](https://devopsdays.org/events/2019-boise/program)** · 2019 (month not established)  
+Official schedule names me for a talk about lessons from serverless production systems.
+
+**[General Assembly Instructor Summit: Hype Driven Learning](https://docs.google.com/presentation/d/1Mtv1yR3zBIFK_NVz4x0UG4agvc8Nawo2NmvqkMiAHrQ/edit)** · 2019 (month not established)  
+My slides associated with the 2019 summit; presentation title verified, slide body unavailable.
+
+## 2013
+
+### March
+
+**[Perl 5: RT#116615 test conversion ticket](https://github.com/Perl/perl5/issues/12828)** · Mar 2  
+Records a 2013 New York Perl Hackathon patch Charlie Gonzalez and I submitted; this ticket was closed rather than merged.
+
+### Month not established
+
+**[Perl 5.18.0: AUTHORS file](https://github.com/Perl/perl5/blob/v5.18.0/AUTHORS)** · 2013 (month not established)  
+Historical 2013 release's contributor list names me (Mottaqui Karim).
+
+## Undated references
+
+**[Freestyle: Daily rhyming game](https://playfreestyle.co/)**  
+The original daily rhyming game Julianna and I created; I built the phonetic matching and game engine.
+
+**[The Dles: Daily game directory](https://dles.aukspot.com/)**  
+Ongoing curated game index that lists our Freestyle game; no publication date established.
+
+**[Dledex: Celebrity Eyes](https://dledex.com/games/celebrity-eyes)**  
+Directory explicitly names me as maker of Celebrity Eyes, a daily celebrity guessing game.
+
+<span id="reference-decode-credit"></span>★ **[DECODE: RecursiveNamespace source code](https://github.com/TuragaLab/DECODE/blob/4c0f38c33681d1c3005bc18bd99a11f46d30f1c1/decode/utils/types.py#L7-L11)**  
+Pinned source docstring links my DEV tutorial as inspiration for the Python utility; this is distinct from paper authorship.
+
+**[DECODE API docs: RecursiveNamespace](https://decode.readthedocs.io/en/release-0.10/decode.utils.html#decode.utils.types.RecursiveNamespace)**  
+Software documentation cites my tutorial as inspiration; no verified publication date.
+
+**[TuragaLab: DECODE GitHub repository](https://github.com/TuragaLab/DECODE)**  
+Official DECODE software repository and link to the related 2021 Nature Methods paper; my tutorial is cited in the software source, not the paper.
+
+**[OEIS: Encyclopedia homepage](https://oeis.org/)**  
+Background reference for the encyclopedia that published my three sequence submissions.
+
+**[Wikipedia: Twin prime](https://en.wikipedia.org/wiki/Twin_prime)**  
+Mathematical background reference, not a citation of Karim's work.
+
+**[Wikipedia: Schinzel's hypothesis H](https://en.wikipedia.org/wiki/Schinzel%27s_hypothesis_H)**  
+Background on the conjecture relevant to the open sandwich-chain problem.
+
+**[Perl 5: Current AUTHORS file](https://github.com/Perl/perl5/blob/blead/AUTHORS)**  
+Current open-source contributor record names me (Mottaqui Karim).
+
+**[Sony: License Statement (23)](https://helpguide.sony.net/vpl/sl/v1/en/contents/TP1001834083.html)**  
+Downstream Perl license acknowledgment reproduces a contributor list naming me.
+
+**[Debian: Perl AUTHORS source](https://sources.debian.org/src/perl/5.44.0-3/AUTHORS)**  
+Downstream distribution's source credit reference; original body unavailable.
+
+**[Speaker Deck: Mottaqui Karim](https://speakerdeck.com/mottaquikarim)**  
+My collection of presentation decks, not a dated individual talk.
+
+**[Baruch College: Faculty profile](https://www.baruch.cuny.edu/profiles/faculty/Mottaqui-Karim)**  
+Official faculty profile reference for my adjunct teaching; body unavailable.
+
+**[RateMyProfessors: Mottaqui Karim](https://www.ratemyprofessors.com/professor/2637751)**  
+Student-review profile for my teaching; not a dated press article.
+
+**[GitHub: FEWDMaterials](https://github.com/FEWDMaterials)**  
+Class materials repository organization credits my account; ongoing teaching resources.
+
+**[Extensive Compiler Resources: GitHub](https://github.com/notxkcd/Extensive-Compiler-Resources/blob/main/Compiler_Resources.md)**  
+Curated compiler and JVM resource list; a linked reference, personal attribution not verified.
+
+**[LinkedIn: Alex Niderberg](https://www.linkedin.com/in/alex-niderberg/)**  
+Profile of Alex Niderberg, my colleague and collaborator on production testing and other Peloton projects.
+
+**[LinkedIn: Tom Mysliwiec](https://www.linkedin.com/in/tmysl/)**  
+Profile of Tom Mysliwiec, my co-creator of Quarry and Bureau.
+
+**[LinkedIn: Jason Katz](https://www.linkedin.com/in/jason-katz/)**  
+Profile of Jason Katz, who spearheaded our Prompts and Coffee sessions.
+
+**[LinkedIn: Chai Medicherla](https://www.linkedin.com/in/cmedicherla/)**  
+Profile of Chai Medicherla, the friend whose conversation inspired my Semiprime Sandwich research.
+
+
+---
+
+[Original press page](/dev/press-original/) (previous version).
